@@ -7,10 +7,28 @@
   // The drift is slow, so about 30 frames a second looks the same as 60 and halves the work on phones.
   var FRAME_GAP = 1 / 32;
   var LANES = 7;
+  // Colour stops along the run, left to right: [position 0..1, [r, g, b], alpha]. These are the dark design's;
+  // a page on another ground passes its own as JSON in the canvas's data-signal-stops attribute.
+  var DEFAULT_STOPS = [[0.45, [120, 128, 137], 0.45], [0.9, [247, 164, 39], 0.95]];
 
   function smoothstep(e0, e1, x) {
     var t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
     return t * t * (3 - 2 * t);
+  }
+
+  function readStops(canvas) {
+    try { return JSON.parse(canvas.getAttribute('data-signal-stops')) || DEFAULT_STOPS; } catch (e) { return DEFAULT_STOPS; }
+  }
+
+  // Eases between the two stops around x; flat before the first stop and after the last.
+  function colorAt(stops, x) {
+    var i = 1;
+    while (i < stops.length - 1 && x > stops[i][0]) i++;
+    var from = stops[i - 1];
+    var to = stops[i];
+    var k = smoothstep(from[0], to[0], x);
+    function mix(c) { return Math.round(from[1][c] + (to[1][c] - from[1][c]) * k); }
+    return 'rgba(' + mix(0) + ',' + mix(1) + ',' + mix(2) + ',' + (from[2] + (to[2] - from[2]) * k).toFixed(2) + ')';
   }
 
   // Seeded, so every visitor sees the same composition.
@@ -24,14 +42,12 @@
     return list;
   }
 
-  function drawParticle(ctx, p, t, w, h) {
+  function drawParticle(ctx, p, t, w, h, stops) {
     var noise = 1 - smoothstep(0.12, 0.55, p.x);
     var merge = smoothstep(0.62, 0.94, p.x);
     var laneY = h * 0.5 - 2 + ((p.lane / (LANES - 1)) - 0.5) * h * 0.5 * (1 - merge);
     var jitter = (Math.sin(t * p.f + p.a) * 0.6 + Math.sin(t * p.f * 2.3 + p.b) * 0.4) * h * 0.3 * noise;
-    var k = smoothstep(0.45, 0.9, p.x);
-    ctx.fillStyle = 'rgba(' + Math.round(120 + 127 * k) + ',' + Math.round(128 + 36 * k) + ','
-      + Math.round(137 - 98 * k) + ',' + (0.45 + 0.5 * k).toFixed(2) + ')';
+    ctx.fillStyle = colorAt(stops, p.x);
     ctx.fillRect(p.x * w, laneY + jitter - 1, 2 + 6 * (1 - noise), 2);
   }
 
@@ -40,6 +56,7 @@
     var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
     if (!ctx) return null;
     var particles = makeParticles();
+    var stops = readStops(canvas);
     var size = { w: 0, h: 0 };
     var last = 0;
     var raf = 0;
@@ -71,7 +88,7 @@
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         if (moving) { p.x += p.v * dt; if (p.x > 1) p.x -= 1; }
-        drawParticle(ctx, p, moving ? t : 0, size.w, size.h);
+        drawParticle(ctx, p, moving ? t : 0, size.w, size.h, stops);
       }
       if (moving && visible) raf = requestAnimationFrame(frame);
     }

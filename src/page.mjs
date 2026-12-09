@@ -5,14 +5,14 @@ const GEM = '<path d="M10 44 L38 20 L35 44 Z" fill="#E0911A"/><path d="M38 20 L6
   + '<path d="M82 20 L85 44 L60 44 Z" fill="#F7A427"/><path d="M82 20 L110 44 L85 44 Z" fill="#E0911A"/>'
   + '<path d="M10 49 L35 49 L60 110 Z" fill="#8B939C"/><path d="M35 49 L60 49 L60 110 Z" fill="#6B737B"/>'
   + '<path d="M60 49 L85 49 L60 110 Z" fill="#565D64"/><path d="M85 49 L110 49 L60 110 Z" fill="#3F454B"/>';
-const ICON_OPEN = '<svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const ICON_CLOSE = '<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+export const ICON_OPEN = '<svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+export const ICON_CLOSE = '<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 // Simplified flags for the language switch, drawn inline so they look the same on every system (emoji flags do not render on Windows).
 const FLAGS = {
   us: '<rect width="24" height="16" fill="#B22234"/><rect y="1.23" width="24" height="1.23" fill="#fff"/><rect y="3.69" width="24" height="1.23" fill="#fff"/><rect y="6.15" width="24" height="1.23" fill="#fff"/><rect y="8.61" width="24" height="1.23" fill="#fff"/><rect y="11.07" width="24" height="1.23" fill="#fff"/><rect y="13.53" width="24" height="1.23" fill="#fff"/><rect width="9.6" height="8.6" fill="#3C3B6E"/><circle cx="1.6" cy="1.5" r=".5" fill="#fff"/><circle cx="3.7" cy="1.5" r=".5" fill="#fff"/><circle cx="5.8" cy="1.5" r=".5" fill="#fff"/><circle cx="7.9" cy="1.5" r=".5" fill="#fff"/><circle cx="1.6" cy="3.4" r=".5" fill="#fff"/><circle cx="3.7" cy="3.4" r=".5" fill="#fff"/><circle cx="5.8" cy="3.4" r=".5" fill="#fff"/><circle cx="7.9" cy="3.4" r=".5" fill="#fff"/><circle cx="1.6" cy="5.3" r=".5" fill="#fff"/><circle cx="3.7" cy="5.3" r=".5" fill="#fff"/><circle cx="5.8" cy="5.3" r=".5" fill="#fff"/><circle cx="7.9" cy="5.3" r=".5" fill="#fff"/><circle cx="1.6" cy="7.2" r=".5" fill="#fff"/><circle cx="3.7" cy="7.2" r=".5" fill="#fff"/><circle cx="5.8" cy="7.2" r=".5" fill="#fff"/><circle cx="7.9" cy="7.2" r=".5" fill="#fff"/>',
   br: '<rect width="24" height="16" fill="#009C3B"/><path d="M12 2 22 8 12 14 2 8Z" fill="#FFDF00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/>',
 };
-const SECTIONS = ['group', 'problems', 'method', 'how', 'network'];
+export const SECTIONS = ['group', 'problems', 'method', 'how', 'network'];
 
 /** Escapes text for HTML element content and double-quoted attributes. */
 export function esc(value) {
@@ -20,7 +20,7 @@ export function esc(value) {
 }
 
 /** Link from page `ctx` to the home page of language `lang`. */
-function homeHref(ctx, lang) {
+export function homeHref(ctx, lang) {
   return (ctx.root + (lang.dir ? lang.dir + '/' : '')) || './';
 }
 
@@ -28,7 +28,7 @@ function absoluteUrl(ctx, lang) {
   return ctx.siteUrl + '/' + (lang.dir ? lang.dir + '/' : '');
 }
 
-function bootScript(ctx) {
+export function bootScript(ctx) {
   const base = "(function(d){var h=d.documentElement;h.className=h.className.replace('no-js','js');";
   if (ctx.lang.dir) return base + '})(document);';
   const targets = Object.fromEntries(ctx.languages.filter((l) => l.dir).map((l) => [l.code.split('-')[0], l.dir + '/']));
@@ -109,12 +109,12 @@ ${seoTags(ctx)}
 }
 
 /** The "Bring us a problem" actions open a WhatsApp chat with a message in the page's language. */
-function ctaAttrs(ctx) {
+export function ctaAttrs(ctx) {
   const url = `https://wa.me/${ctx.config.whatsapp}?text=${encodeURIComponent(ctx.t.contact.whatsappText)}`;
   return `href="${esc(url)}" target="_blank" rel="noopener"`;
 }
 
-function langSwitch(ctx) {
+export function langSwitch(ctx) {
   const links = ctx.languages.map((l) => {
     const current = l === ctx.lang ? ' aria-current="page"' : '';
     const flag = `<svg viewBox="0 0 24 16" aria-hidden="true">${FLAGS[l.flag]}</svg>`;

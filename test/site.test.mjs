@@ -6,12 +6,18 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkParity, flattenKeys, minifyCss, rootFor } from '../build.mjs';
+import vm from 'node:vm';
+import { checkParity, flattenKeys, minifyCss, previewDir, rootFor } from '../build.mjs';
+import { esc } from '../src/page.mjs';
+import { PAPER_SIGNAL_STOPS, paperImageName } from '../src/paper.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = mkdtempSync(path.join(os.tmpdir(), 'forge-site-test-'));
 const SITE_URL = 'https://example.github.io/forge';
 const PAGES = { en: 'index.html', 'pt-BR': 'pt/index.html' };
+// The Working Paper design, built beside production as an unindexed preview.
+const PREVIEW = { en: 'a/index.html', 'pt-BR': 'a/pt/index.html' };
+const LOCALE_FILES = { en: 'src/i18n/en.json', 'pt-BR': 'src/i18n/pt-BR.json' };
 const read = (rel) => readFileSync(path.join(DIST, rel), 'utf8');
 const readJson = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 
@@ -57,14 +63,14 @@ test('each page links every language version and a default', () => {
 });
 
 test('no template value leaks into the output', () => {
-  for (const file of [...Object.values(PAGES), '404.html']) {
+  for (const file of [...Object.values(PAGES), ...Object.values(PREVIEW), '404.html']) {
     const html = read(file);
     for (const leak of ['undefined', '[object Object]', '{year}', 'NaN']) assert.ok(!html.includes(leak), `${file} contains ${leak}`);
   }
 });
 
 test('every local file a page references exists', () => {
-  for (const file of [...Object.values(PAGES), '404.html']) {
+  for (const file of [...Object.values(PAGES), ...Object.values(PREVIEW), '404.html']) {
     const html = read(file);
     const refs = [...html.matchAll(/(?:src|href)="([^"]+)"|url\("([^"]+)"\)|content="(https:[^"]+)"/g)].map((m) => m[1] || m[2] || m[3]);
     for (const ref of refs) {
@@ -131,4 +137,148 @@ test('the language redirect keeps campaign parameters', () => {
 test('pages are indexable and the sitemap is dated', () => {
   for (const file of Object.values(PAGES)) assert.match(read(file), /<meta name="robots" content="index, follow/);
   assert.match(read('sitemap.xml'), /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+});
+
+// ---- the Working Paper preview (option A) ----
+
+const leafStrings = (value) => (value !== null && typeof value === 'object' ? Object.values(value).flatMap(leafStrings) : [String(value)]);
+
+test('previewDir nests each language under the preview folder', () => {
+  assert.equal(previewDir({ dir: '' }), 'a');
+  assert.equal(previewDir({ dir: 'pt' }), 'a/pt');
+  assert.equal(rootFor({ dir: previewDir({ dir: 'pt' }) }), '../../');
+});
+
+test('paperImageName derives the preview image from the production one', () => {
+  assert.equal(paperImageName({ meta: { ogImage: 'og-en.png' } }), 'paper-og-en.png');
+});
+
+test('the preview exists in both languages and declares each', () => {
+  for (const [code, file] of Object.entries(PREVIEW)) assert.match(read(file), new RegExp(`<html lang="${code}"`));
+});
+
+test('the preview stays out of search: noindex, no canonical, hreflang or structured data', () => {
+  for (const file of Object.values(PREVIEW)) {
+    const html = read(file);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    for (const banned of ['rel="canonical"', 'rel="alternate"', 'hreflang="x-default"', 'application/ld+json']) {
+      assert.ok(!html.includes(banned), `${file} contains ${banned}`);
+    }
+  }
+  assert.ok(!read('sitemap.xml').includes('/a/'), 'the sitemap lists a preview page');
+});
+
+test('the preview carries every locale string that production renders', () => {
+  for (const [code, file] of Object.entries(PAGES)) {
+    const production = read(file);
+    const preview = read(PREVIEW[code]);
+    const rendered = leafStrings(readJson(LOCALE_FILES[code])).map(esc).filter((s) => production.includes(s));
+    assert.ok(rendered.length > 80, `only ${rendered.length} strings found in ${file}`);
+    const missing = rendered.filter((s) => !preview.includes(s));
+    assert.deepEqual(missing, [], `${PREVIEW[code]} lacks production strings`);
+  }
+});
+
+test('the preview labels its paper conventions in its own language', () => {
+  const expected = { en: ['Abstract', 'Fig. 1', 'Table 1', 'Definition 1', 'Principle 4', 'Phase 5'],
+    'pt-BR': ['Resumo', 'Fig. 1', 'Tabela 1', 'Definição 1', 'Princípio 4', 'Fase 5'] };
+  for (const [code, labels] of Object.entries(expected)) {
+    for (const label of labels) assert.ok(read(PREVIEW[code]).includes(`>${esc(label)}<`) || read(PREVIEW[code]).includes(`>${esc(label)} `), `${code} lacks ${label}`);
+  }
+});
+
+test('the preview keeps its brand and language links inside the preview', () => {
+  for (const file of Object.values(PREVIEW)) {
+    const html = read(file);
+    const pageUrl = new URL(file.replace(/index\.html$/, ''), `${SITE_URL}/`);
+    const links = [...html.matchAll(/<a [^>]*?href="([^"#][^"]*)"/g)].map((m) => m[1]).filter((href) => !/^https?:/.test(href));
+    assert.ok(links.length >= 4, `${file} has ${links.length} internal links`);
+    for (const href of links) assert.match(new URL(href, pageUrl).href, new RegExp(`^${SITE_URL}/a/`), `${file} links out of the preview: ${href}`);
+  }
+});
+
+test('the preview redirects like production, to its own Portuguese page', () => {
+  const en = read(PREVIEW.en);
+  assert.ok(en.includes('var t={"pt":"pt/"}') && en.includes('location.replace(t[k]+location.search+location.hash)'));
+  assert.ok(!read(PREVIEW['pt-BR']).includes('location.replace('), 'only the default-language preview may redirect');
+});
+
+test('the preview opens WhatsApp from every call to action, as production does', () => {
+  for (const [code, file] of Object.entries(PREVIEW)) {
+    const count = (html) => (html.match(/href="https:\/\/wa\.me\//g) || []).length;
+    assert.equal(count(read(file)), count(read(PAGES[code])), file);
+  }
+});
+
+test('the preview link-preview tags point at its own paper images', () => {
+  for (const [code, file] of Object.entries(PREVIEW)) {
+    const html = read(file);
+    const image = `${SITE_URL}/assets/paper-og-${code === 'en' ? 'en' : 'pt'}.png`;
+    assert.ok(html.includes(`property="og:image" content="${image}"`), `${file} og:image`);
+    assert.ok(html.includes(`name="twitter:image" content="${image}"`), `${file} twitter:image`);
+    assert.ok(html.includes(`property="og:url" content="${SITE_URL}/${file.replace(/index\.html$/, '')}"`), `${file} og:url`);
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+  }
+  for (const name of ['paper-og-en.png', 'paper-og-pt.png']) {
+    const png = readFileSync(path.join(DIST, 'assets', name));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], name);
+    assert.ok(png.length < 300 * 1024, `${name} is ${png.length} bytes`);
+  }
+});
+
+test('the preview logo strips expose each name once to assistive technology', () => {
+  const visibleAlts = [...read(PREVIEW.en).matchAll(/<img [^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(visibleAlts, ['MIT', 'ITA', 'USP', 'UNESP', 'UNICAMP', 'Biohub', 'Marco', 'DigitalOcean', 'Batuta', 'Lecom', 'Ikatec']);
+});
+
+// ---- the signal figure's colours (signal.js runs in a sandbox with fake canvas and window) ----
+
+class FakeContext2D {
+  constructor() { this.fills = []; this.fillStyle = ''; }
+  setTransform() {}
+  clearRect() {}
+  fillRect() { this.fills.push(this.fillStyle); }
+}
+
+class FakeCanvas {
+  constructor(stopsAttribute) { this.clientWidth = 600; this.clientHeight = 100; this.context = new FakeContext2D(); this.stopsAttribute = stopsAttribute; }
+  getContext() { return this.context; }
+  getAttribute(name) { return name === 'data-signal-stops' ? this.stopsAttribute ?? null : null; }
+}
+
+/** Draws the figure's still frame (motion paused) and returns each particle's fill colour, in particle order. */
+function drawStillFrame(stopsAttribute) {
+  const frames = [];
+  const window = { devicePixelRatio: 1, addEventListener() {} };
+  vm.runInNewContext(readFileSync(path.join(ROOT, 'src', 'signal.js'), 'utf8'), { window, requestAnimationFrame: (fn) => frames.push(fn) });
+  const canvas = new FakeCanvas(stopsAttribute);
+  window.ForgeSignal(canvas, { paused: () => true });
+  frames.shift()(0);
+  return canvas.context.fills;
+}
+
+/** The particles' starting positions, from the same seeded generator signal.js uses (five draws per particle, x first). */
+function particleStarts(count) {
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  return Array.from({ length: count }, () => { const x = rnd(); for (let i = 0; i < 4; i++) rnd(); return x; });
+}
+
+test('the figure keeps the dark design\'s colours when a page sets none', () => {
+  const smoothstep = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  // The formula signal.js used before its colours became configurable.
+  const original = (x) => { const k = smoothstep(0.45, 0.9, x); return `rgba(${Math.round(120 + 127 * k)},${Math.round(128 + 36 * k)},${Math.round(137 - 98 * k)},${(0.45 + 0.5 * k).toFixed(2)})`; };
+  const fills = drawStillFrame();
+  assert.equal(fills.length, 150);
+  assert.deepEqual(fills, particleStarts(150).map(original));
+  assert.deepEqual(drawStillFrame('not json'), fills, 'an unreadable attribute falls back to the defaults');
+});
+
+test('the figure on paper runs grey, then ink in the lanes, then gold where they meet', () => {
+  const fills = drawStillFrame(JSON.stringify(PAPER_SIGNAL_STOPS));
+  const starts = particleStarts(150);
+  const at = (test) => [...new Set(starts.map((x, i) => (test(x) ? fills[i] : null)).filter(Boolean))];
+  assert.deepEqual(at((x) => x < 0.12), ['rgba(168,173,178,0.50)']);
+  assert.deepEqual(at((x) => x > 0.55 && x < 0.66), ['rgba(23,25,27,0.95)']);
+  assert.deepEqual(at((x) => x > 0.92), ['rgba(224,145,26,0.95)']);
 });

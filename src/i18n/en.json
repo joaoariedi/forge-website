@@ -173,5 +173,13 @@
     "title": "Page not found",
     "body": "The page you were looking for is not here.",
     "home": "Go to the home page"
+  },
+  "paper": {
+    "abstract": "Abstract",
+    "figure": "Fig.",
+    "table": "Table",
+    "definition": "Definition",
+    "principle": "Principle",
+    "phase": "Phase"
   }
 }
