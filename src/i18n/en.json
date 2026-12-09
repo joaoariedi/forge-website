@@ -12,9 +12,7 @@
     "sections": "Sections",
     "language": "Language",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "pause": "Pause animation",
-    "play": "Play animation"
+    "closeMenu": "Close menu"
   },
   "nav": {
     "group": "The group",
@@ -156,10 +154,19 @@
     "eyebrow": "Start here",
     "title": "Bring us a problem.",
     "body": "Tell us what is not working and what it costs you. If it is a problem for this group, we will say so and propose a first conversation.",
-    "whatsappText": "Hi, I would like to bring a problem to Forge."
+    "whatsappText": "Hi, I would like to bring a problem to Forge.",
+    "cta": "Contact the team"
   },
   "footer": {
     "tagline": "Solutions for complex business problems",
+    "about": "Forge is a senior group that implements the foundations for agentic AI and process optimization, together with an accredited network of partners.",
+    "sections": "Sections",
+    "contact": "Contact",
+    "contactLink": "Contact the team on WhatsApp",
+    "language": "Language",
+    "privacy": "This site uses no cookies and no trackers. It only remembers your language choice, on your own device.",
+    "marks": "Names and logos of universities and companies belong to their owners.",
+    "top": "Back to top",
     "rights": "© {year} Forge Consulting"
   },
   "notFound": {

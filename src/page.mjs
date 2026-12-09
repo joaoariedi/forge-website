@@ -24,8 +24,7 @@ function absoluteUrl(ctx, lang) {
 }
 
 function bootScript(ctx) {
-  const base = "(function(d){var h=d.documentElement;h.className=h.className.replace('no-js','js');"
-    + "try{if(localStorage.getItem('forge-motion')==='paused')h.setAttribute('data-motion','paused')}catch(e){}";
+  const base = "(function(d){var h=d.documentElement;h.className=h.className.replace('no-js','js');";
   if (ctx.lang.dir) return base + '})(document);';
   const targets = Object.fromEntries(ctx.languages.filter((l) => l.dir).map((l) => [l.code.split('-')[0], l.dir + '/']));
   return base + 'var t=' + JSON.stringify(targets) + ";try{var p=localStorage.getItem('forge-lang'),"
@@ -122,7 +121,7 @@ function langSwitch(ctx) {
 function header(ctx) {
   const { t } = ctx;
   const links = SECTIONS.map((id) => `<a href="#${id}">${esc(t.nav[id])}</a>`).join('\n');
-  return `<a class="skip" href="#main">${esc(t.ui.skip)}</a>
+  return `<a class="skip" id="top" href="#main">${esc(t.ui.skip)}</a>
 <header class="site-header" data-header>
 <div class="wrap header-bar">
 <a class="brand" href="${homeHref(ctx, ctx.lang)}" aria-label="${esc(t.ui.home)}"><svg viewBox="0 0 120 120" aria-hidden="true">${GEM}</svg><span class="wordmark" aria-hidden="true">FORGE <em>CONSULTING</em></span></a>
@@ -189,10 +188,7 @@ ${wallRow(ctx, { id: 'wall-schools', label: g.schools, entities: ctx.config.scho
 <div class="wall__x" aria-hidden="true">×</div>
 ${wallRow(ctx, { id: 'wall-companies', label: g.companies, entities: ctx.config.companies, reverse: true, duration: 60 })}
 </div>
-<div class="wall__foot">
-<p class="note">${esc(g.note)}</p>
-<button class="btn btn--ghost motion-toggle" type="button" aria-pressed="false" data-motion-toggle data-pause="${esc(ctx.t.ui.pause)}" data-play="${esc(ctx.t.ui.play)}">${esc(ctx.t.ui.pause)}</button>
-</div>
+<p class="note wall__note">${esc(g.note)}</p>
 </section>`;
 }
 
@@ -279,7 +275,7 @@ function contact(ctx) {
 <p class="eyebrow">${esc(c.eyebrow)}</p>
 <h2 class="contact-title" id="contact-title">${esc(c.title)}</h2>
 <p class="lede">${esc(c.body)}</p>
-<p><a class="btn" ${ctaAttrs(ctx)}>${esc(ctx.t.nav.cta)}</a></p>
+<p><a class="btn" ${ctaAttrs(ctx)}>${esc(c.cta)}</a></p>
 </div>
 </div>
 </section>`;
@@ -287,10 +283,26 @@ function contact(ctx) {
 
 function footer(ctx) {
   const f = ctx.t.footer;
+  const sections = SECTIONS.map((id) => `<li><a href="#${id}">${esc(ctx.t.nav[id])}</a></li>`).join('');
+  const langs = ctx.languages.map((l) => {
+    const current = l === ctx.lang ? ' aria-current="page"' : '';
+    return `<li><a href="${homeHref(ctx, l)}" hreflang="${l.hreflang}" lang="${l.code}" data-lang="${l.code.split('-')[0]}"${current}>${esc(l.name)}</a></li>`;
+  }).join('');
   return `<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="wordmark">FORGE <em>CONSULTING</em></span>
+<p class="footer-tagline">${esc(f.tagline)}</p>
+<p>${esc(f.about)}</p>
+</div>
+<nav aria-label="${esc(f.sections)}"><h2 class="footer-title">${esc(f.sections)}</h2><ul>${sections}</ul></nav>
+<div><h2 class="footer-title">${esc(f.contact)}</h2><ul><li><a ${ctaAttrs(ctx)}>${esc(f.contactLink)}</a></li></ul></div>
+<nav aria-label="${esc(f.language)}"><h2 class="footer-title">${esc(f.language)}</h2><ul>${langs}</ul></nav>
+</div>
 <div class="wrap footer-bar">
-<div class="footer-brand"><span class="wordmark">FORGE <em>CONSULTING</em></span><span>${esc(f.tagline)}</span></div>
-<p class="footer-rights">${esc(f.rights.replace('{year}', ctx.year))}</p>
+<p>${esc(f.rights.replace('{year}', ctx.year))}</p>
+<p>${esc(f.privacy)} ${esc(f.marks)}</p>
+<a href="#top">${esc(f.top)} <span aria-hidden="true">↑</span></a>
 </div>
 </footer>`;
 }

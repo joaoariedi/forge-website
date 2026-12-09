@@ -7,13 +7,15 @@
       "code": "en",
       "file": "en.json",
       "dir": "",
-      "hreflang": "en"
+      "hreflang": "en",
+      "name": "English"
     },
     {
       "code": "pt-BR",
       "file": "pt-BR.json",
       "dir": "pt",
-      "hreflang": "pt-BR"
+      "hreflang": "pt-BR",
+      "name": "Português"
     }
   ],
   "schools": [

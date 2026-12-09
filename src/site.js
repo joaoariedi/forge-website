@@ -1,9 +1,8 @@
-// Forge Consulting landing page: menu, language preference, motion control and the signal figure.
+// Forge Consulting landing page: menu, language preference, logo strips and the signal figure.
 // Loaded with `defer`; the page is complete without it.
 (function () {
   'use strict';
 
-  var root = document.documentElement;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function store(key, value) {
@@ -38,26 +37,6 @@
     });
   }
 
-  function isPaused() { return root.getAttribute('data-motion') === 'paused'; }
-
-  function initMotionToggle(onChange) {
-    var button = document.querySelector('[data-motion-toggle]');
-    function render() {
-      if (!button) return;
-      button.setAttribute('aria-pressed', String(isPaused()));
-      button.textContent = isPaused() ? button.dataset.play : button.dataset.pause;
-    }
-    if (button) {
-      button.addEventListener('click', function () {
-        if (isPaused()) root.removeAttribute('data-motion'); else root.setAttribute('data-motion', 'paused');
-        store('forge-motion', isPaused() ? 'paused' : 'running');
-        render();
-        onChange();
-      });
-    }
-    render();
-  }
-
   // Pause each logo strip while it is off screen, so nothing animates out of sight.
   function initMarquees() {
     if (!('IntersectionObserver' in window)) return;
@@ -71,10 +50,9 @@
   var onMotionChange = function () { if (signal) signal.update(); };
   initMenu();
   initLanguage();
-  initMotionToggle(onMotionChange);
   initMarquees();
   signal = window.ForgeSignal ? window.ForgeSignal(document.querySelector('[data-signal]'), {
-    paused: function () { return isPaused() || reducedMotion.matches; }
+    paused: function () { return reducedMotion.matches; }
   }) : null;
   if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', onMotionChange);
 }());
