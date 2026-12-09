@@ -90,3 +90,45 @@ test('the sitemap lists both languages', () => {
   assert.match(xml, new RegExp(`<loc>${SITE_URL}/</loc>`));
   assert.match(xml, new RegExp(`<loc>${SITE_URL}/pt/</loc>`));
 });
+
+test('link-preview tags are complete for chat and social crawlers', () => {
+  for (const [code, file] of Object.entries(PAGES)) {
+    const html = read(file);
+    const image = `${SITE_URL}/assets/og-${code === 'en' ? 'en' : 'pt'}.png`;
+    for (const tag of [`property="og:image" content="${image}"`, 'property="og:image:type" content="image/png"',
+      'property="og:image:width" content="1200"', 'property="og:image:height" content="630"', 'property="og:title"',
+      'property="og:description"', 'property="og:url"', 'name="twitter:card" content="summary_large_image"',
+      `name="twitter:image" content="${image}"`, 'name="twitter:title"', 'name="twitter:description"']) {
+      assert.ok(html.includes(tag), `${file} lacks ${tag}`);
+    }
+  }
+});
+
+test('the preview images are 1200x630 PNGs under 300 KB', () => {
+  for (const name of ['og-en.png', 'og-pt.png']) {
+    const png = readFileSync(path.join(DIST, 'assets', name));
+    assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG');
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], name);
+    assert.ok(png.length < 300 * 1024, `${name} is ${png.length} bytes`);
+  }
+});
+
+test('structured data describes the organization, the site and each page', () => {
+  for (const [code, file] of Object.entries(PAGES)) {
+    const json = read(file).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1];
+    const graph = JSON.parse(json)['@graph'];
+    assert.deepEqual(graph.map((n) => n['@type']), ['Organization', 'WebSite', 'WebPage']);
+    assert.equal(graph[2].inLanguage, code);
+    assert.equal(graph[2].isPartOf['@id'], graph[1]['@id']);
+  }
+});
+
+test('the language redirect keeps campaign parameters', () => {
+  assert.ok(read(PAGES.en).includes('location.replace(t[k]+location.search+location.hash)'));
+  assert.ok(!read(PAGES['pt-BR']).includes('location.replace('), 'only the default-language page may redirect');
+});
+
+test('pages are indexable and the sitemap is dated', () => {
+  for (const file of Object.values(PAGES)) assert.match(read(file), /<meta name="robots" content="index, follow/);
+  assert.match(read('sitemap.xml'), /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+});

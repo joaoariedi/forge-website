@@ -30,7 +30,25 @@ function bootScript(ctx) {
   const targets = Object.fromEntries(ctx.languages.filter((l) => l.dir).map((l) => [l.code.split('-')[0], l.dir + '/']));
   return base + 'var t=' + JSON.stringify(targets) + ";try{var p=localStorage.getItem('forge-lang'),"
     + "n=((navigator.languages&&navigator.languages[0])||navigator.language||'').split('-')[0].toLowerCase(),"
-    + "k=p||n;if(t[k])location.replace(t[k]+location.hash)}catch(e){}})(document);";
+    + "k=p||n;if(t[k])location.replace(t[k]+location.search+location.hash)}catch(e){}})(document);";
+}
+
+/** schema.org graph: who publishes the site, the site itself, and this language's page. */
+function structuredData(ctx, image) {
+  const { t, lang, languages, siteUrl, config } = ctx;
+  const home = siteUrl + '/';
+  const pageUrl = absoluteUrl(ctx, lang);
+  const graph = [
+    { '@type': 'Organization', '@id': home + '#organization', name: config.siteName, url: home, description: t.meta.description,
+      logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/apple-touch-icon.png`, width: 180, height: 180 } },
+    { '@type': 'WebSite', '@id': home + '#website', name: config.siteName, url: home, inLanguage: languages.map((l) => l.code),
+      publisher: { '@id': home + '#organization' } },
+    { '@type': 'WebPage', '@id': pageUrl + '#webpage', url: pageUrl, name: t.meta.title, description: t.meta.description, inLanguage: lang.code,
+      isPartOf: { '@id': home + '#website' }, about: { '@id': home + '#organization' },
+      primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 } },
+  ];
+  // "<" is escaped so no string can close the script element early.
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
 function seoTags(ctx) {
@@ -39,7 +57,6 @@ function seoTags(ctx) {
   const alt = languages.map((l) => `<link rel="alternate" hreflang="${l.hreflang}" href="${absoluteUrl(ctx, l)}">`).join('\n');
   const others = languages.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${esc(ctx.locales[l.code].meta.ogLocale)}">`).join('\n');
   const img = `${siteUrl}/assets/${t.meta.ogImage}`;
-  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: ctx.config.siteName, url: siteUrl + '/', logo: `${siteUrl}/assets/apple-touch-icon.png` };
   return `<link rel="canonical" href="${absoluteUrl(ctx, lang)}">
 ${alt}
 <link rel="alternate" hreflang="x-default" href="${siteUrl}/">
@@ -47,10 +64,13 @@ ${alt}
 <meta property="og:image" content="${img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="${esc(t.meta.ogImageAlt)}">
-<meta name="twitter:card" content="summary_large_image">
 ${others}
-<script type="application/ld+json">${JSON.stringify(org)}</script>`;
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${img}">
+<meta name="twitter:image:alt" content="${esc(t.meta.ogImageAlt)}">
+<script type="application/ld+json">${structuredData(ctx, img)}</script>`;
 }
 
 function head(ctx) {
@@ -62,6 +82,7 @@ function head(ctx) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.meta.title)}</title>
 <meta name="description" content="${esc(t.meta.description)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="${ctx.config.themeColor}">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
@@ -69,6 +90,8 @@ function head(ctx) {
 <meta property="og:title" content="${esc(t.meta.title)}">
 <meta property="og:description" content="${esc(t.meta.description)}">
 <meta property="og:locale" content="${esc(t.meta.ogLocale)}">
+<meta name="twitter:title" content="${esc(t.meta.title)}">
+<meta name="twitter:description" content="${esc(t.meta.description)}">
 ${seoTags(ctx)}
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}assets/favicon-32.png" sizes="32x32" type="image/png">

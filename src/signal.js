@@ -4,6 +4,8 @@
   'use strict';
 
   var COUNT = 150;
+  // The drift is slow, so about 30 frames a second looks the same as 60 and halves the work on phones.
+  var FRAME_GAP = 1 / 32;
   var LANES = 7;
 
   function smoothstep(e0, e1, x) {
@@ -57,8 +59,12 @@
     function frame(now) {
       raf = 0;
       var t = now / 1000;
-      var dt = last ? Math.min(0.05, t - last) : 0;
       var moving = !opts.paused();
+      if (moving && last && t - last < FRAME_GAP) {
+        if (visible) raf = requestAnimationFrame(frame);
+        return;
+      }
+      var dt = last ? Math.min(0.05, t - last) : 0;
       last = t;
       fit();
       ctx.clearRect(0, 0, size.w, size.h);

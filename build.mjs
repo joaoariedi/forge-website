@@ -67,10 +67,10 @@ async function loadInputs() {
   return { config, locales, css, js };
 }
 
-function sitemap(languages, siteUrl) {
+function sitemap(languages, siteUrl, lastmod) {
   const href = (l) => `${siteUrl}/${l.dir ? l.dir + '/' : ''}`;
   const alternates = languages.map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${href(a)}"/>`).join('');
-  const urls = languages.map((l) => `<url><loc>${href(l)}</loc>${alternates}</url>`).join('');
+  const urls = languages.map((l) => `<url><loc>${href(l)}</loc><lastmod>${lastmod}</lastmod>${alternates}</url>`).join('');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
     + `xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>\n`;
 }
@@ -109,7 +109,7 @@ async function build() {
   await writeFile(path.join(OUT, '404.html'), render404({ basePath, ...inputs, languages: inputs.config.languages }));
   await writeFile(path.join(OUT, '.nojekyll'), '');
   if (siteUrl) {
-    await writeFile(path.join(OUT, 'sitemap.xml'), sitemap(inputs.config.languages, siteUrl));
+    await writeFile(path.join(OUT, 'sitemap.xml'), sitemap(inputs.config.languages, siteUrl, new Date().toISOString().slice(0, 10)));
     await writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
   } else {
     warn('No SITE_URL or siteUrl set: canonical, hreflang, sitemap and social preview tags are left out.');
