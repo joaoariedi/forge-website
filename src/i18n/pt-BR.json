@@ -155,7 +155,8 @@
   "contact": {
     "eyebrow": "Comece aqui",
     "title": "Traga um problema.",
-    "body": "Conte o que não está funcionando e quanto isso custa. Se for um problema para este grupo, diremos e proporemos uma primeira conversa."
+    "body": "Conte o que não está funcionando e quanto isso custa. Se for um problema para este grupo, diremos e proporemos uma primeira conversa.",
+    "whatsappText": "Olá, gostaria de trazer um problema para a Forge."
   },
   "footer": {
     "tagline": "Soluções pra problemas complexos de negócio",

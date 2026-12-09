@@ -81,6 +81,12 @@ ${seoTags(ctx)}
 </head>`;
 }
 
+/** The "Bring us a problem" actions open a WhatsApp chat with a message in the page's language. */
+function ctaAttrs(ctx) {
+  const url = `https://wa.me/${ctx.config.whatsapp}?text=${encodeURIComponent(ctx.t.contact.whatsappText)}`;
+  return `href="${esc(url)}" target="_blank" rel="noopener"`;
+}
+
 function langSwitch(ctx) {
   const links = ctx.languages.map((l) => {
     const current = l === ctx.lang ? ' aria-current="page"' : '';
@@ -99,12 +105,12 @@ function header(ctx) {
 <a class="brand" href="${homeHref(ctx, ctx.lang)}" aria-label="${esc(t.ui.home)}"><svg viewBox="0 0 120 120" aria-hidden="true">${GEM}</svg><span class="wordmark" aria-hidden="true">FORGE <em>CONSULTING</em></span></a>
 <div class="header-actions">
 ${langSwitch(ctx)}
-<a class="btn btn--sm header-cta" href="#contact">${esc(t.nav.cta)}</a>
+<a class="btn btn--sm header-cta" ${ctaAttrs(ctx)}>${esc(t.nav.cta)}</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${esc(t.ui.openMenu)}" data-open-label="${esc(t.ui.openMenu)}" data-close-label="${esc(t.ui.closeMenu)}">${ICON_OPEN}${ICON_CLOSE}</button>
 </div>
 <nav class="site-nav" id="site-nav" aria-label="${esc(t.ui.sections)}">
 ${links}
-<a class="btn nav-cta" href="#contact">${esc(t.nav.cta)}</a>
+<a class="btn nav-cta" ${ctaAttrs(ctx)}>${esc(t.nav.cta)}</a>
 </nav>
 </div>
 </header>`;
@@ -117,7 +123,7 @@ function hero(ctx) {
 <h1 class="hero__title" id="hero-title"><span>${esc(h.line1)}</span> <span class="tone-lead">${esc(h.line2)}</span> <span>${esc(h.line3)} <span class="tone-gold">${esc(h.line3Gold)}</span></span></h1>
 <p class="hero__sub">${esc(h.sub)}</p>
 <div class="hero__ctas">
-<a class="btn" href="#contact">${esc(h.ctaPrimary)}</a>
+<a class="btn" ${ctaAttrs(ctx)}>${esc(h.ctaPrimary)}</a>
 <a class="link-arrow" href="#how">${esc(h.ctaSecondary)} <span aria-hidden="true">→</span></a>
 </div>
 </section>
@@ -250,6 +256,7 @@ function contact(ctx) {
 <p class="eyebrow">${esc(c.eyebrow)}</p>
 <h2 class="contact-title" id="contact-title">${esc(c.title)}</h2>
 <p class="lede">${esc(c.body)}</p>
+<p><a class="btn" ${ctaAttrs(ctx)}>${esc(ctx.t.nav.cta)}</a></p>
 </div>
 </div>
 </section>`;

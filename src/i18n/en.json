@@ -155,7 +155,8 @@
   "contact": {
     "eyebrow": "Start here",
     "title": "Bring us a problem.",
-    "body": "Tell us what is not working and what it costs you. If it is a problem for this group, we will say so and propose a first conversation."
+    "body": "Tell us what is not working and what it costs you. If it is a problem for this group, we will say so and propose a first conversation.",
+    "whatsappText": "Hi, I would like to bring a problem to Forge."
   },
   "footer": {
     "tagline": "Solutions for complex business problems",
