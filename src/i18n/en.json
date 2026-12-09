@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "ogLocale": "en_US",
+    "title": "Forge Consulting · AI-native organizational intelligence",
+    "description": "A senior group that implements the foundations for agentic AI: business intelligence, knowledge management and data-driven decisions.",
+    "ogImage": "og-en.png",
+    "ogImageAlt": "Forge Consulting. We turn complex problems into opportunities."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "home": "Forge Consulting, home",
+    "sections": "Sections",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "pause": "Pause animation",
+    "play": "Play animation"
+  },
+  "nav": {
+    "group": "The group",
+    "problems": "Five gaps",
+    "method": "Method",
+    "how": "How we work",
+    "network": "Network",
+    "cta": "Bring us a problem"
+  },
+  "hero": {
+    "eyebrow": "AI-native organizational intelligence",
+    "line1": "We turn",
+    "line2": "complex problems",
+    "line3": "into",
+    "line3Gold": "opportunities.",
+    "tagline": "From noise to signal, from signal to decision.",
+    "sub": "Most AI projects stall on what is missing underneath: business intelligence, knowledge management and decisions driven by data. Forge is a senior group that implements those foundations with its accredited network, then puts agentic AI and process optimization to work on them.",
+    "ctaPrimary": "Bring us a problem",
+    "ctaSecondary": "See how we work"
+  },
+  "signal": {
+    "noise": "Noise",
+    "signal": "Signal",
+    "decision": "Decision"
+  },
+  "group": {
+    "eyebrow": "The group",
+    "title": "Different schools and industries, one table.",
+    "body": "Our team pairs academic research with operating experience across industries. The hardest problems cut across disciplines, and so does the way we work.",
+    "schools": "Formed at",
+    "companies": "Problems solved at",
+    "note": "Names show where members of the group studied, researched or worked. They do not imply endorsement by these institutions."
+  },
+  "gaps": {
+    "eyebrow": "The diagnosis",
+    "title": "Five gaps that predate AI, and now cost more.",
+    "body": "None of these was caused by AI. All were real before, absorbed by a broad human base that compensated for the friction. Remove that base and each becomes a hard constraint.",
+    "items": [
+      {
+        "label": "Knowledge management",
+        "text": "Processes, decisions and the data behind them live in people's heads, not on paper.",
+        "outcome": "Company knowledge written down, where people and agents can use it."
+      },
+      {
+        "label": "Business intelligence",
+        "text": "Success factors, goals and the data-to-dashboard infrastructure are partial and inconsistent.",
+        "outcome": "One set of measures, each tied to a decision."
+      },
+      {
+        "label": "Automation",
+        "text": "Information moves at the speed of human handoffs; latency between steps is the norm.",
+        "outcome": "Information that reaches the decider the same day."
+      },
+      {
+        "label": "Accountability",
+        "text": "Authority and ownership are diffuse; accountability is cultural, not structural.",
+        "outcome": "An owner by name for every measure and every decision."
+      },
+      {
+        "label": "Human resources",
+        "text": "The career, culture and training engine was tuned to supply producers for the old world.",
+        "outcome": "People trained to read measures and answer for decisions."
+      }
+    ],
+    "umbrella": {
+      "label": "AI-native organizational intelligence",
+      "text": "An organization that knows what it measures, why it measures it and who decides with that measure.",
+      "note": "That is the ground agents need to work on."
+    }
+  },
+  "method": {
+    "eyebrow": "The method",
+    "title": "Four principles behind every engagement.",
+    "items": [
+      {
+        "title": "Start from the decision",
+        "text": "A measure exists to change a decision. If nobody decides differently because of it, it is only cost."
+      },
+      {
+        "title": "An owner by name",
+        "text": "Every measure and every decision has someone who answers for it. A name, not a department."
+      },
+      {
+        "title": "The same method for people and AI",
+        "text": "If a model can take an action that matters, it leaves the same kind of record a person would, and a named person signs off."
+      },
+      {
+        "title": "Method graded apart from outcome",
+        "text": "Same result, and only one was a good decision. We grade how a decision was made separately from how it turned out, so luck is not mistaken for skill."
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "How we work",
+    "title": "Five phases, each contracted on its own.",
+    "body": "You never buy the whole project at once. Each phase is scoped, priced and decided separately.",
+    "items": [
+      {
+        "title": "Mapping",
+        "text": "We map the need and frame the problem with the people who live with it."
+      },
+      {
+        "title": "Assessment",
+        "text": "The full group examines the problem and delivers a diagnosis."
+      },
+      {
+        "title": "Design and budget",
+        "text": "We design the solution and price the whole delivery chain."
+      },
+      {
+        "title": "Delivery",
+        "text": "We implement it with accredited partners, under one plan."
+      },
+      {
+        "title": "Measurement",
+        "text": "We measure the result against what was designed."
+      }
+    ]
+  },
+  "network": {
+    "eyebrow": "Who delivers",
+    "title": "The group leads. An accredited network implements with us.",
+    "body": "Forge implements with a network of accredited partners. For each problem we choose the partners, present one budget for the whole chain, lead the work and measure the result.",
+    "items": [
+      {
+        "title": "One budget",
+        "text": "Every partner in the chain is priced before you commit."
+      },
+      {
+        "title": "One accountable party",
+        "text": "Partners report to you and to Forge. You do not coordinate vendors."
+      },
+      {
+        "title": "Measured against the design",
+        "text": "The group that designed the solution measures the result."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Start here",
+    "title": "Bring us a problem.",
+    "body": "Tell us what is not working and what it costs you. If it is a problem for this group, we will say so and propose a first conversation."
+  },
+  "footer": {
+    "tagline": "Solutions for complex business problems",
+    "rights": "© {year} Forge Consulting"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you were looking for is not here.",
+    "home": "Go to the home page"
+  }
+}

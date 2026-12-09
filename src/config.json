@@ -1,0 +1,89 @@
+{
+  "siteName": "Forge Consulting",
+  "siteUrl": "",
+  "themeColor": "#0B0C0D",
+  "languages": [
+    {
+      "code": "en",
+      "file": "en.json",
+      "dir": "",
+      "hreflang": "en"
+    },
+    {
+      "code": "pt-BR",
+      "file": "pt-BR.json",
+      "dir": "pt",
+      "hreflang": "pt-BR"
+    }
+  ],
+  "schools": [
+    {
+      "name": "MIT",
+      "logo": "mit.webp",
+      "w": 90,
+      "h": 48
+    },
+    {
+      "name": "ITA",
+      "logo": "ita.webp",
+      "w": 107,
+      "h": 40
+    },
+    {
+      "name": "USP",
+      "logo": "usp.webp",
+      "w": 103,
+      "h": 42
+    },
+    {
+      "name": "UNESP",
+      "logo": "unesp.webp",
+      "w": 115,
+      "h": 37
+    },
+    {
+      "name": "UNICAMP",
+      "logo": "unicamp.webp",
+      "w": 47,
+      "h": 50
+    }
+  ],
+  "companies": [
+    {
+      "name": "Biohub",
+      "logo": "biohub.webp",
+      "w": 118,
+      "h": 36
+    },
+    {
+      "name": "Marco",
+      "logo": "marco.webp",
+      "w": 150,
+      "h": 24
+    },
+    {
+      "name": "DigitalOcean",
+      "logo": "digitalocean.webp",
+      "w": 67,
+      "h": 50
+    },
+    {
+      "name": "Batuta",
+      "logo": "batuta.webp",
+      "w": 150,
+      "h": 27
+    },
+    {
+      "name": "Lecom",
+      "logo": "lecom.webp",
+      "w": 134,
+      "h": 32
+    },
+    {
+      "name": "Ikatec",
+      "logo": "ikatec.webp",
+      "w": 122,
+      "h": 35
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "forge-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "preview": "python3 -m http.server 8000 --directory dist"
+  }
+}

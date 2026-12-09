@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "ogLocale": "pt_BR",
+    "title": "Forge Consulting · Inteligência organizacional nativa em IA",
+    "description": "Grupo sênior que implementa as fundações para IA agêntica: inteligência de negócio, gestão do conhecimento e decisões orientadas por dados.",
+    "ogImage": "og-pt.png",
+    "ogImageAlt": "Forge Consulting. Transformamos problemas complexos em oportunidades."
+  },
+  "ui": {
+    "skip": "Pular para o conteúdo",
+    "home": "Forge Consulting, página inicial",
+    "sections": "Seções",
+    "language": "Idioma",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "pause": "Pausar animação",
+    "play": "Retomar animação"
+  },
+  "nav": {
+    "group": "O grupo",
+    "problems": "Cinco lacunas",
+    "method": "Método",
+    "how": "Como trabalhamos",
+    "network": "Rede",
+    "cta": "Traga um problema"
+  },
+  "hero": {
+    "eyebrow": "Inteligência organizacional nativa em IA",
+    "line1": "Transformamos",
+    "line2": "problemas complexos",
+    "line3": "em",
+    "line3Gold": "oportunidades.",
+    "tagline": "Do ruído ao sinal, do sinal à decisão.",
+    "sub": "A maioria dos projetos de IA trava no que falta por baixo: inteligência de negócio, gestão do conhecimento e decisões orientadas por dados. A Forge é um grupo sênior que implementa essas fundações com sua rede credenciada e depois coloca IA agêntica e otimização de processos para trabalhar sobre elas.",
+    "ctaPrimary": "Traga um problema",
+    "ctaSecondary": "Veja como trabalhamos"
+  },
+  "signal": {
+    "noise": "Ruído",
+    "signal": "Sinal",
+    "decision": "Decisão"
+  },
+  "group": {
+    "eyebrow": "O grupo",
+    "title": "Escolas e setores diferentes, uma só mesa.",
+    "body": "Nossa equipe une pesquisa acadêmica e experiência operacional em diversos setores. Os problemas mais difíceis atravessam disciplinas, e o nosso jeito de trabalhar também.",
+    "schools": "Formados em",
+    "companies": "Problemas resolvidos em",
+    "note": "Os nomes indicam onde membros do grupo estudaram, pesquisaram ou trabalharam. Não implicam endosso dessas instituições."
+  },
+  "gaps": {
+    "eyebrow": "O diagnóstico",
+    "title": "Cinco lacunas anteriores à IA, e que agora custam mais.",
+    "body": "Nenhuma destas foi causada pela IA. Todas eram reais antes, absorvidas por uma ampla base humana que compensava a fricção. Remova essa base e cada uma vira restrição dura.",
+    "items": [
+      {
+        "label": "Gestão do conhecimento",
+        "text": "Processos, decisões e os dados por trás delas vivem na cabeça das pessoas, não no papel.",
+        "outcome": "Conhecimento da empresa no papel, onde pessoas e agentes conseguem usá-lo."
+      },
+      {
+        "label": "Business intelligence",
+        "text": "Fatores de sucesso, metas e a infraestrutura de dados a dashboards são parciais e inconsistentes.",
+        "outcome": "Um único conjunto de medidas, cada uma ligada a uma decisão."
+      },
+      {
+        "label": "Automação",
+        "text": "A informação se move na velocidade dos repasses humanos; a latência entre etapas é a norma.",
+        "outcome": "Informação que chega a quem decide no mesmo dia."
+      },
+      {
+        "label": "Responsabilização",
+        "text": "Autoridade e propriedade são difusas; a prestação de contas é cultural, não estrutural.",
+        "outcome": "Um dono com nome para cada medida e cada decisão."
+      },
+      {
+        "label": "Recursos humanos",
+        "text": "O motor de carreira, cultura e treinamento foi ajustado para suprir produtores para o mundo antigo.",
+        "outcome": "Pessoas treinadas para ler medidas e responder por decisões."
+      }
+    ],
+    "umbrella": {
+      "label": "Inteligência organizacional nativa em IA",
+      "text": "Uma organização que sabe o que mede, por que mede e quem decide com essa medida.",
+      "note": "É sobre essa base que os agentes trabalham."
+    }
+  },
+  "method": {
+    "eyebrow": "O método",
+    "title": "Quatro princípios por trás de cada trabalho.",
+    "items": [
+      {
+        "title": "Comece pela decisão",
+        "text": "Uma medida existe para mudar uma decisão. Se ninguém decide diferente por causa dela, ela é só custo."
+      },
+      {
+        "title": "Um dono com nome",
+        "text": "Toda medida e toda decisão têm alguém que responde por elas. Um nome, não uma área."
+      },
+      {
+        "title": "O mesmo método para pessoas e IA",
+        "text": "Se um modelo pode tomar uma ação que importa, ele deixa o mesmo tipo de registro que uma pessoa deixaria, e uma pessoa nomeada assina."
+      },
+      {
+        "title": "Método avaliado à parte do resultado",
+        "text": "Mesmo resultado, e só uma foi uma boa decisão. Avaliamos como a decisão foi tomada separadamente de como ela terminou, para que sorte não seja confundida com competência."
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "Como trabalhamos",
+    "title": "Cinco fases, cada uma contratada separadamente.",
+    "body": "Você nunca compra o projeto inteiro de uma vez. Cada fase tem escopo, preço e decisão próprios.",
+    "items": [
+      {
+        "title": "Mapeamento",
+        "text": "Mapeamos a necessidade e delimitamos o problema com quem convive com ele."
+      },
+      {
+        "title": "Assessment",
+        "text": "O grupo completo examina o problema e entrega um diagnóstico."
+      },
+      {
+        "title": "Desenho e orçamento",
+        "text": "Desenhamos a solução e orçamos toda a cadeia de entrega."
+      },
+      {
+        "title": "Entrega",
+        "text": "Implementamos com parceiros credenciados, sob um único plano."
+      },
+      {
+        "title": "Medição",
+        "text": "Medimos o resultado em relação ao que foi desenhado."
+      }
+    ]
+  },
+  "network": {
+    "eyebrow": "Quem entrega",
+    "title": "O grupo lidera. Uma rede credenciada implementa conosco.",
+    "body": "A Forge implementa com uma rede de parceiros credenciados. Para cada problema escolhemos os parceiros, apresentamos um orçamento único para toda a cadeia, lideramos o trabalho e medimos o resultado.",
+    "items": [
+      {
+        "title": "Um orçamento",
+        "text": "Cada parceiro da cadeia é orçado antes de você se comprometer."
+      },
+      {
+        "title": "Um único responsável",
+        "text": "Os parceiros respondem a você e à Forge. Você não coordena fornecedores."
+      },
+      {
+        "title": "Medido em relação ao desenho",
+        "text": "O grupo que desenhou a solução mede o resultado."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Comece aqui",
+    "title": "Traga um problema.",
+    "body": "Conte o que não está funcionando e quanto isso custa. Se for um problema para este grupo, diremos e proporemos uma primeira conversa."
+  },
+  "footer": {
+    "tagline": "Soluções pra problemas complexos de negócio",
+    "rights": "© {year} Forge Consulting"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "body": "A página que você procurou não está aqui.",
+    "home": "Ir para a página inicial"
+  }
+}

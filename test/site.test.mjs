@@ -1,0 +1,92 @@
+// Builds the site once with a known SITE_URL, then checks the output a visitor and a crawler would receive.
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkParity, flattenKeys, minifyCss, rootFor } from '../build.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = mkdtempSync(path.join(os.tmpdir(), 'forge-site-test-'));
+const SITE_URL = 'https://example.github.io/forge';
+const PAGES = { en: 'index.html', 'pt-BR': 'pt/index.html' };
+const read = (rel) => readFileSync(path.join(DIST, rel), 'utf8');
+const readJson = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
+
+before(() => {
+  execFileSync(process.execPath, ['build.mjs'], { cwd: ROOT, env: { ...process.env, SITE_URL, OUT_DIR: DIST }, stdio: 'pipe' });
+});
+
+after(() => rmSync(DIST, { recursive: true, force: true }));
+
+test('flattenKeys lists leaf paths, array indices included', () => {
+  assert.deepEqual(flattenKeys({ a: { b: 1 }, c: [{ d: 2 }] }), ['a.b', 'c.0.d']);
+});
+
+test('checkParity names the keys one locale lacks', () => {
+  assert.throws(() => checkParity({ en: { a: 1, b: 2 }, pt: { a: 1 } }), /Missing: \[b\]/);
+  assert.doesNotThrow(() => checkParity({ en: { a: 1 }, pt: { a: 'x' } }));
+});
+
+test('the English and Portuguese files define the same keys', () => {
+  assert.doesNotThrow(() => checkParity({ en: readJson('src/i18n/en.json'), pt: readJson('src/i18n/pt-BR.json') }));
+});
+
+test('minifyCss keeps spaces that carry meaning', () => {
+  assert.equal(minifyCss('a { padding: calc(1px + 2px) 0 }  /* x */ b > c { x: 1; }'), 'a{padding:calc(1px + 2px) 0}b>c{x:1}');
+});
+
+test('rootFor walks back from nested language folders', () => {
+  assert.equal(rootFor({ dir: '' }), '');
+  assert.equal(rootFor({ dir: 'pt' }), '../');
+});
+
+test('each page declares its own language', () => {
+  for (const [code, file] of Object.entries(PAGES)) assert.match(read(file), new RegExp(`<html lang="${code}"`));
+});
+
+test('each page links every language version and a default', () => {
+  for (const file of Object.values(PAGES)) {
+    const html = read(file);
+    assert.match(html, new RegExp(`hreflang="en" href="${SITE_URL}/"`));
+    assert.match(html, new RegExp(`hreflang="pt-BR" href="${SITE_URL}/pt/"`));
+    assert.match(html, /hreflang="x-default"/);
+  }
+});
+
+test('no template value leaks into the output', () => {
+  for (const file of [...Object.values(PAGES), '404.html']) {
+    const html = read(file);
+    for (const leak of ['undefined', '[object Object]', '{year}', 'NaN']) assert.ok(!html.includes(leak), `${file} contains ${leak}`);
+  }
+});
+
+test('every local file a page references exists', () => {
+  for (const file of [...Object.values(PAGES), '404.html']) {
+    const html = read(file);
+    const refs = [...html.matchAll(/(?:src|href)="([^"]+)"|url\("([^"]+)"\)|content="(https:[^"]+)"/g)].map((m) => m[1] || m[2] || m[3]);
+    for (const ref of refs) {
+      if (/^(mailto:|#|data:)/.test(ref) || (/^https?:/.test(ref) && !ref.startsWith(SITE_URL))) continue;
+      const clean = ref.split(/[?#]/)[0];
+      let target = clean.startsWith(SITE_URL) ? path.join(DIST, clean.slice(SITE_URL.length))
+        : clean.startsWith('/') ? path.join(DIST, clean.replace(/^\/forge\//, '/'))
+          : path.join(DIST, path.dirname(file), clean);
+      if (clean === '' || clean.endsWith('/')) target = path.join(target, 'index.html');
+      assert.ok(existsSync(target), `${file} references missing ${ref}`);
+    }
+  }
+});
+
+test('the logo strips expose each name once to assistive technology', () => {
+  const html = read(PAGES.en);
+  const visibleAlts = [...html.matchAll(/<img [^>]*alt="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(visibleAlts, ['MIT', 'ITA', 'USP', 'UNESP', 'UNICAMP', 'Biohub', 'Marco', 'DigitalOcean', 'Batuta', 'Lecom', 'Ikatec']);
+});
+
+test('the sitemap lists both languages', () => {
+  const xml = read('sitemap.xml');
+  assert.match(xml, new RegExp(`<loc>${SITE_URL}/</loc>`));
+  assert.match(xml, new RegExp(`<loc>${SITE_URL}/pt/</loc>`));
+});
