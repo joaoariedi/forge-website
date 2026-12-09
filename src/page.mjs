@@ -115,7 +115,6 @@ function hero(ctx) {
   return `<section class="wrap hero" aria-labelledby="hero-title">
 <p class="eyebrow">${esc(h.eyebrow)}</p>
 <h1 class="hero__title" id="hero-title"><span>${esc(h.line1)}</span> <span class="tone-lead">${esc(h.line2)}</span> <span>${esc(h.line3)} <span class="tone-gold">${esc(h.line3Gold)}</span></span></h1>
-<p class="hero__tagline">${esc(h.tagline)}</p>
 <p class="hero__sub">${esc(h.sub)}</p>
 <div class="hero__ctas">
 <a class="btn" href="#contact">${esc(h.ctaPrimary)}</a>
