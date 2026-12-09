@@ -35,9 +35,9 @@
     "ctaSecondary": "See how we work"
   },
   "signal": {
-    "noise": "Noise",
-    "signal": "Signal",
-    "decision": "Decision"
+    "problems": "Problems",
+    "intelligence": "Intelligence",
+    "opportunities": "Opportunities"
   },
   "group": {
     "eyebrow": "The group",

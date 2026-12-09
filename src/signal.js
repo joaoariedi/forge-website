@@ -1,4 +1,4 @@
-// The noise-to-signal figure under the hero: scattered points settle into lanes, then converge on one gold line.
+// The figure under the hero: scattered points (problems) settle into lanes (intelligence), then converge on one gold line (opportunities).
 // Draws only while on screen and while motion is allowed; otherwise it shows one still frame.
 (function () {
   'use strict';

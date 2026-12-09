@@ -123,7 +123,7 @@ function hero(ctx) {
 </section>
 <figure class="signal" aria-hidden="true">
 <div class="signal__stage"><canvas data-signal></canvas><div class="signal__bar"></div></div>
-<div class="wrap signal__labels"><span>${esc(ctx.t.signal.noise)}</span><span>${esc(ctx.t.signal.signal)}</span><span>${esc(ctx.t.signal.decision)}</span></div>
+<div class="wrap signal__labels"><span>${esc(ctx.t.signal.problems)}</span><span>${esc(ctx.t.signal.intelligence)}</span><span>${esc(ctx.t.signal.opportunities)}</span></div>
 </figure>`;
 }
 
