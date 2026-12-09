@@ -8,14 +8,16 @@
       "file": "en.json",
       "dir": "",
       "hreflang": "en",
-      "name": "English"
+      "name": "English",
+      "flag": "us"
     },
     {
       "code": "pt-BR",
       "file": "pt-BR.json",
       "dir": "pt",
       "hreflang": "pt-BR",
-      "name": "Português"
+      "name": "Português",
+      "flag": "br"
     }
   ],
   "schools": [

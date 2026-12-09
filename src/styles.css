@@ -62,7 +62,9 @@ h3{text-wrap:balance}
 .header-actions{display:flex;align-items:center;gap:4px}
 .lang{display:flex;font:400 13px/1 var(--mono);letter-spacing:.08em}
 .lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px;color:var(--lead-hi)}
-.lang a[aria-current]{color:var(--text);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:7px}
+.lang svg{width:24px;height:16px;border-radius:2px;opacity:.5}
+.lang a:hover svg{opacity:.85}
+.lang a[aria-current] svg{opacity:1;outline:2px solid var(--gold);outline-offset:2px}
 .header-cta{display:none}
 .menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
 .menu-toggle svg{width:20px;height:20px}
