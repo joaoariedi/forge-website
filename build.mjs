@@ -10,7 +10,7 @@ import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render404, renderPage } from './src/page.mjs';
-import { renderPaperPage } from './src/paper.mjs';
+import { renderDaylightPage } from './src/daylight.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
@@ -18,7 +18,7 @@ const SRC = path.join(ROOT, 'src');
 const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, 'dist');
 // Concatenated in this order into one deferred script: signal.js registers itself for site.js.
 const JS_PARTS = ['signal.js', 'site.js'];
-// The Working Paper design (option A) is built beside production as an unindexed preview under this folder.
+// The Daylight design is built beside production as an unindexed preview under this folder.
 const PREVIEW_DIR = 'a';
 
 /** Lists every leaf key path in a locale object, e.g. flattenKeys({a: {b: 1}}) gives ["a.b"]. */
@@ -71,9 +71,9 @@ async function loadInputs() {
   for (const lang of config.languages) locales[lang.code] = await readJson(path.join(SRC, 'i18n', lang.file));
   checkParity(locales);
   const css = minifyCss(await readFile(path.join(SRC, 'styles.css'), 'utf8'));
-  const paperCss = minifyCss(await readFile(path.join(SRC, 'paper.css'), 'utf8'));
+  const previewCss = minifyCss(await readFile(path.join(SRC, 'daylight.css'), 'utf8'));
   const js = (await Promise.all(JS_PARTS.map((f) => readFile(path.join(SRC, f), 'utf8')))).join('\n');
-  return { config, locales, css, paperCss, js };
+  return { config, locales, css, previewCss, js };
 }
 
 function sitemap(languages, siteUrl, lastmod) {
@@ -85,16 +85,16 @@ function sitemap(languages, siteUrl, lastmod) {
 }
 
 // Preview pages link to each other through `root` (the preview's own home) and to shared assets through `siteRoot`.
-async function writePreviewPages({ config, locales, paperCss }, shared) {
+async function writePreviewPages({ config, locales, previewCss }, shared) {
   const written = [];
   for (const lang of config.languages) {
     const dir = previewDir(lang);
     const siteRoot = rootFor({ dir });
-    const css = paperCss.replaceAll('url("assets/', `url("${siteRoot}assets/`);
+    const css = previewCss.replaceAll('url("assets/', `url("${siteRoot}assets/`);
     const ctx = { t: locales[lang.code], lang, languages: config.languages, locales, config, root: rootFor(lang), siteRoot, pagePath: `${dir}/`, css, ...shared };
     const file = path.join(OUT, dir, 'index.html');
     await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, renderPaperPage(ctx));
+    await writeFile(file, renderDaylightPage(ctx));
     written.push(file);
   }
   return written;

@@ -3,22 +3,17 @@
 //
 //   npm install --no-save playwright && npx playwright install chromium
 //   node tools/og-images.mjs              both designs
-//   node tools/og-images.mjs paper        only the Working Paper preview's images (production, paper)
+//   node tools/og-images.mjs daylight     only the Daylight preview's images (production, daylight)
 //
 // Playwright is not a dependency of the site: the build and the tests never need it.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { esc } from '../src/page.mjs';
-import { hallmarkStamps, paperImageName } from '../src/paper.mjs';
+import { GEM, esc } from '../src/page.mjs';
+import { daylightImageName, hallmarkStamps } from '../src/daylight.mjs';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
-const GEM = '<path d="M10 44 L38 20 L35 44 Z" fill="#E0911A"/><path d="M38 20 L60 44 L35 44 Z" fill="#F7A427"/>'
-  + '<path d="M38 20 L60 20 L60 44 Z" fill="#FFD48A"/><path d="M60 20 L82 20 L60 44 Z" fill="#FFE6B3"/>'
-  + '<path d="M82 20 L85 44 L60 44 Z" fill="#F7A427"/><path d="M82 20 L110 44 L85 44 Z" fill="#E0911A"/>'
-  + '<path d="M10 49 L35 49 L60 110 Z" fill="#8B939C"/><path d="M35 49 L60 49 L60 110 Z" fill="#6B737B"/>'
-  + '<path d="M60 49 L85 49 L60 110 Z" fill="#565D64"/><path d="M85 49 L110 49 L60 110 Z" fill="#3F454B"/>';
 
 // Fonts are inlined as data URIs: a page set with setContent() may not read file:// URLs, and a missing
 // font silently falls back to a system face (the first version of these images shipped in a monospace).
@@ -48,35 +43,36 @@ h1 span{display:block}.l{color:#9BA3AC}.g{display:inline;color:#F7A427}
 <div class="bar"></div></body></html>`;
 }
 
-// The Working Paper preview's card: masthead over an ink rule, the title block, and the gold hallmark stamps.
-function paperCard(t, lang, fonts) {
+// The Daylight preview's card: gem and wordmark over an ink rule, the headline with its gold block, the hallmark stamps.
+function daylightCard(t, lang, fonts) {
   const h = t.hero;
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
 ${fonts}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#FDFDFC;color:#17191B;font-family:"Newsreader";position:relative;overflow:hidden}
-.top{position:absolute;left:72px;right:72px;top:52px;display:flex;align-items:baseline;gap:16px;padding-bottom:22px;border-bottom:2px solid #17191B}
-.wm{font-weight:600;font-size:34px;letter-spacing:.16em;line-height:1}
-.sub{font:500 17px "Forge Sans";letter-spacing:.1em;text-transform:uppercase;color:#565C62}
-.ey{position:absolute;left:72px;top:160px;font:500 19px "Forge Sans";letter-spacing:.1em;text-transform:uppercase;color:#565C62}
-h1{position:absolute;left:68px;top:202px;font-size:92px;line-height:1.04;font-weight:500;letter-spacing:-.022em;white-space:nowrap}
-h1 span{display:block}
-.foot{position:absolute;left:72px;right:72px;bottom:44px;display:flex;justify-content:flex-end;padding-top:20px;border-top:1px solid #DAD9D3}
-.stamps{display:flex;gap:10px}
-.stamps svg{width:38px;height:38px}
-.stamps text{font-family:"Forge Sans";font-weight:600;fill:#17191B}
+body{width:1200px;height:630px;background:#FDFDFC;color:#17191B;font-family:"Schibsted Grotesk";position:relative;overflow:hidden}
+.top{position:absolute;left:72px;right:72px;top:48px;display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:2px solid #17191B}
+.top svg{width:44px;height:44px}
+.wm{font-weight:800;font-size:32px;letter-spacing:.06em;line-height:1}
+.sub{font-weight:600;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:#565C62;line-height:1}
+.ey{position:absolute;left:72px;top:156px;display:flex;align-items:center;gap:14px;font-weight:650;font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:#565C62}
+.ey i{width:14px;height:14px;background:#F7A427}
+h1{position:absolute;left:68px;top:200px;font-size:88px;line-height:.98;font-weight:760;letter-spacing:-.042em;white-space:nowrap}
+h1 span{display:block}.m{color:#565C62}.g{display:inline-block;margin-top:.06em;padding:.02em .1em .05em;background:#F7A427}
+.stamps{position:absolute;right:72px;bottom:48px;display:flex;gap:8px}
+.stamps svg{width:40px;height:40px}
+.stamps text{font-family:"Schibsted Grotesk";font-weight:800;fill:#17191B}
 </style></head><body>
-<div class="top"><span class="wm">FORGE</span><span class="sub">Consulting</span></div>
-<p class="ey">${esc(h.eyebrow)}</p>
-<h1><span>${esc(h.line1)}</span><span>${esc(h.line2)}</span><span>${esc(h.line3)} ${esc(h.line3Gold)}</span></h1>
-<div class="foot">${hallmarkStamps()}</div></body></html>`;
+<div class="top"><svg viewBox="0 0 120 120">${GEM}</svg><span class="wm">FORGE</span><span class="sub">Consulting</span></div>
+<p class="ey"><i></i>${esc(h.eyebrow)}</p>
+<h1><span>${esc(h.line1)}</span><span class="m">${esc(h.line2)}</span><span>${esc(h.line3)} <span class="g">${esc(h.line3Gold)}</span></span></h1>
+${hallmarkStamps()}</body></html>`;
 }
 
 const DESIGNS = {
   production: { card, file: (t) => t.meta.ogImage, faces: [['Space Grotesk', 'space-grotesk.woff2', '400 700'], ['JetBrains Mono', 'jetbrains-mono.woff2', '400']],
     checks: ['700 98px "Space Grotesk"', '20px "JetBrains Mono"'] },
-  paper: { card: paperCard, file: paperImageName, faces: [['Newsreader', 'newsreader.woff2', '400 600'], ['Forge Sans', 'forge-sans.woff2', '400 600']],
-    checks: ['500 92px "Newsreader"', '500 19px "Forge Sans"'] },
+  daylight: { card: daylightCard, file: daylightImageName, faces: [['Schibsted Grotesk', 'schibsted-grotesk.woff2', '500 800']],
+    checks: ['760 88px "Schibsted Grotesk"', '650 19px "Schibsted Grotesk"'] },
 };
 
 async function renderDesign(page, config, design) {

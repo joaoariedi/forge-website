@@ -9,13 +9,13 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { checkParity, flattenKeys, minifyCss, previewDir, rootFor } from '../build.mjs';
 import { esc } from '../src/page.mjs';
-import { PAPER_SIGNAL_STOPS, paperImageName } from '../src/paper.mjs';
+import { DAYLIGHT_SIGNAL_STOPS, daylightImageName } from '../src/daylight.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = mkdtempSync(path.join(os.tmpdir(), 'forge-site-test-'));
 const SITE_URL = 'https://example.github.io/forge';
 const PAGES = { en: 'index.html', 'pt-BR': 'pt/index.html' };
-// The Working Paper design, built beside production as an unindexed preview.
+// The Daylight design, built beside production as an unindexed preview.
 const PREVIEW = { en: 'a/index.html', 'pt-BR': 'a/pt/index.html' };
 const LOCALE_FILES = { en: 'src/i18n/en.json', 'pt-BR': 'src/i18n/pt-BR.json' };
 const read = (rel) => readFileSync(path.join(DIST, rel), 'utf8');
@@ -139,7 +139,7 @@ test('pages are indexable and the sitemap is dated', () => {
   assert.match(read('sitemap.xml'), /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 });
 
-// ---- the Working Paper preview (option A) ----
+// ---- the Daylight preview ----
 
 const leafStrings = (value) => (value !== null && typeof value === 'object' ? Object.values(value).flatMap(leafStrings) : [String(value)]);
 
@@ -149,8 +149,8 @@ test('previewDir nests each language under the preview folder', () => {
   assert.equal(rootFor({ dir: previewDir({ dir: 'pt' }) }), '../../');
 });
 
-test('paperImageName derives the preview image from the production one', () => {
-  assert.equal(paperImageName({ meta: { ogImage: 'og-en.png' } }), 'paper-og-en.png');
+test('daylightImageName derives the preview image from the production one', () => {
+  assert.equal(daylightImageName({ meta: { ogImage: 'og-en.png' } }), 'daylight-og-en.png');
 });
 
 test('the preview exists in both languages and declares each', () => {
@@ -179,11 +179,20 @@ test('the preview carries every locale string that production renders', () => {
   }
 });
 
-test('the preview labels its paper conventions in its own language', () => {
-  const expected = { en: ['Abstract', 'Fig. 1', 'Table 1', 'Definition 1', 'Principle 4', 'Phase 5'],
-    'pt-BR': ['Resumo', 'Fig. 1', 'Tabela 1', 'Definição 1', 'Princípio 4', 'Fase 5'] };
-  for (const [code, labels] of Object.entries(expected)) {
-    for (const label of labels) assert.ok(read(PREVIEW[code]).includes(`>${esc(label)}<`) || read(PREVIEW[code]).includes(`>${esc(label)} `), `${code} lacks ${label}`);
+test('the preview sets the final headline word on its gold block, in each language', () => {
+  for (const [code, file] of Object.entries(PREVIEW)) {
+    const word = esc(readJson(LOCALE_FILES[code]).hero.line3Gold);
+    assert.ok(read(file).includes(`<span class="highlight">${word}</span>`), `${file} lacks the highlighted ${word}`);
+  }
+});
+
+test('the preview preloads exactly the fonts its stylesheet declares', () => {
+  for (const file of Object.values(PREVIEW)) {
+    const html = read(file);
+    const preloads = [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => path.basename(m[1]));
+    const declared = [...html.matchAll(/@font-face\{[^}]*?url\("([^"]+\.woff2)"\)/g)].map((m) => path.basename(m[1]));
+    assert.deepEqual(preloads, ['schibsted-grotesk.woff2', 'newsreader.woff2', 'newsreader-italic.woff2'], file);
+    assert.deepEqual([...preloads].sort(), [...declared].sort(), `${file} preloads differ from its @font-face sources`);
   }
 });
 
@@ -210,16 +219,16 @@ test('the preview opens WhatsApp from every call to action, as production does',
   }
 });
 
-test('the preview link-preview tags point at its own paper images', () => {
+test('the preview link-preview tags point at its own images', () => {
   for (const [code, file] of Object.entries(PREVIEW)) {
     const html = read(file);
-    const image = `${SITE_URL}/assets/paper-og-${code === 'en' ? 'en' : 'pt'}.png`;
+    const image = `${SITE_URL}/assets/daylight-og-${code === 'en' ? 'en' : 'pt'}.png`;
     assert.ok(html.includes(`property="og:image" content="${image}"`), `${file} og:image`);
     assert.ok(html.includes(`name="twitter:image" content="${image}"`), `${file} twitter:image`);
     assert.ok(html.includes(`property="og:url" content="${SITE_URL}/${file.replace(/index\.html$/, '')}"`), `${file} og:url`);
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
   }
-  for (const name of ['paper-og-en.png', 'paper-og-pt.png']) {
+  for (const name of ['daylight-og-en.png', 'daylight-og-pt.png']) {
     const png = readFileSync(path.join(DIST, 'assets', name));
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], name);
     assert.ok(png.length < 300 * 1024, `${name} is ${png.length} bytes`);
@@ -275,10 +284,10 @@ test('the figure keeps the dark design\'s colours when a page sets none', () => 
 });
 
 test('the figure on paper runs grey, then ink in the lanes, then gold where they meet', () => {
-  const fills = drawStillFrame(JSON.stringify(PAPER_SIGNAL_STOPS));
+  const fills = drawStillFrame(JSON.stringify(DAYLIGHT_SIGNAL_STOPS));
   const starts = particleStarts(150);
   const at = (test) => [...new Set(starts.map((x, i) => (test(x) ? fills[i] : null)).filter(Boolean))];
-  assert.deepEqual(at((x) => x < 0.12), ['rgba(168,173,178,0.50)']);
+  assert.deepEqual(at((x) => x < 0.12), ['rgba(150,155,160,0.50)']);
   assert.deepEqual(at((x) => x > 0.55 && x < 0.66), ['rgba(23,25,27,0.95)']);
   assert.deepEqual(at((x) => x > 0.92), ['rgba(224,145,26,0.95)']);
 });
