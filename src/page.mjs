@@ -151,7 +151,6 @@ function hero(ctx) {
 <p class="hero__sub">${esc(h.sub)}</p>
 <div class="hero__ctas">
 <a class="btn" ${ctaAttrs(ctx)}>${esc(h.ctaPrimary)}</a>
-<a class="link-arrow" href="#how">${esc(h.ctaSecondary)} <span aria-hidden="true">→</span></a>
 </div>
 </section>
 <figure class="signal" aria-hidden="true">
