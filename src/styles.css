@@ -101,8 +101,7 @@ h3{text-wrap:balance}
 .tone-lead{color:var(--lead-hi)}
 .tone-gold{color:var(--gold)}
 .hero__sub{font-size:clamp(17px,1.8vw,21px);line-height:1.55;color:var(--muted);max-width:58ch}
-.hero__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-top:4px}
-.link-arrow{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500}
+.hero__ctas{display:flex;align-items:center;padding-top:4px}
 @media (min-width:640px){.hero{gap:26px;padding-block:72px 64px}}
 @media (min-width:1024px){.hero{gap:28px;padding-block:88px 80px}}
 @media (min-width:1600px){.hero__title{font-size:104px}}
@@ -124,11 +123,11 @@ h3{text-wrap:balance}
 .wall__row{display:grid;gap:12px}
 .wall__label{font:400 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lead-hi)}
 .wall__x{font:400 28px/1 var(--mono);color:var(--gold)}
-.marquee{overflow:hidden;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .marquee__track{display:flex;width:max-content;animation:marquee var(--dur,56s) linear infinite}
 .marquee--rev .marquee__track{animation-direction:reverse}
 .marquee__set{display:flex}
-.marquee__set li{flex:none;display:flex;align-items:center;height:80px;padding:0 24px;border-right:1px solid var(--line)}
+.marquee__set li{flex:none;display:flex;align-items:center;height:80px;padding:0 24px}
 .marquee__set img{opacity:.66}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .marquee:hover .marquee__track,.marquee:focus-within .marquee__track,.marquee.is-offscreen .marquee__track{animation-play-state:paused}
@@ -209,9 +208,8 @@ h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal,.phases-bar{animation:none}
-  .marquee{-webkit-mask-image:none;mask-image:none;border-bottom:0}
+  .marquee{-webkit-mask-image:none;mask-image:none}
   .marquee__track{animation:none;width:auto}
   .marquee__set{flex-wrap:wrap}
   .marquee__set[aria-hidden]{display:none}
-  .marquee__set li{border-bottom:1px solid var(--line)}
 }

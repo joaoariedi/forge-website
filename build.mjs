@@ -10,8 +10,6 @@ import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render404, renderPage } from './src/page.mjs';
-import { renderDaylightPage } from './src/daylight.mjs';
-import { renderBPage } from './src/b.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
@@ -19,12 +17,6 @@ const SRC = path.join(ROOT, 'src');
 const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, 'dist');
 // Concatenated in this order into one deferred script: signal.js registers itself for site.js.
 const JS_PARTS = ['signal.js', 'site.js'];
-// Unindexed previews built beside production. Daylight is /a; the hybrid paper-and-dark design is /b.
-const PREVIEW_DIR = 'a';
-const PREVIEW_DESIGNS = [
-  { dir: 'a', cssFile: 'daylight.css', render: renderDaylightPage },
-  { dir: 'b', cssFile: 'b.css', render: renderBPage },
-];
 
 /** Lists every leaf key path in a locale object, e.g. flattenKeys({a: {b: 1}}) gives ["a.b"]. */
 export function flattenKeys(value, prefix = '') {
@@ -57,11 +49,6 @@ export function rootFor(lang) {
   return lang.dir ? '../'.repeat(lang.dir.split('/').length) : '';
 }
 
-/** Folder of a language's preview page. Defaults to Daylight: "a", or "a/pt". Pass "b" for the hybrid preview. */
-export function previewDir(lang, folder = PREVIEW_DIR) {
-  return lang.dir ? `${folder}/${lang.dir}` : folder;
-}
-
 function warn(message) {
   console.warn(process.env.GITHUB_ACTIONS ? `::warning::${message}` : `warning: ${message}`);
 }
@@ -76,12 +63,8 @@ async function loadInputs() {
   for (const lang of config.languages) locales[lang.code] = await readJson(path.join(SRC, 'i18n', lang.file));
   checkParity(locales);
   const css = minifyCss(await readFile(path.join(SRC, 'styles.css'), 'utf8'));
-  const previews = [];
-  for (const design of PREVIEW_DESIGNS) {
-    previews.push({ ...design, css: minifyCss(await readFile(path.join(SRC, design.cssFile), 'utf8')) });
-  }
   const js = (await Promise.all(JS_PARTS.map((f) => readFile(path.join(SRC, f), 'utf8')))).join('\n');
-  return { config, locales, css, previews, js };
+  return { config, locales, css, js };
 }
 
 function sitemap(languages, siteUrl, lastmod) {
@@ -90,24 +73,6 @@ function sitemap(languages, siteUrl, lastmod) {
   const urls = languages.map((l) => `<url><loc>${href(l)}</loc><lastmod>${lastmod}</lastmod>${alternates}</url>`).join('');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
     + `xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>\n`;
-}
-
-// Preview pages link to each other through `root` (the preview's own home) and to shared assets through `siteRoot`.
-async function writePreviewPages({ config, locales, previews }, shared) {
-  const written = [];
-  for (const preview of previews) {
-    for (const lang of config.languages) {
-      const dir = previewDir(lang, preview.dir);
-      const siteRoot = rootFor({ dir });
-      const css = preview.css.replaceAll('url("assets/', `url("${siteRoot}assets/`);
-      const ctx = { t: locales[lang.code], lang, languages: config.languages, locales, config, root: rootFor(lang), siteRoot, pagePath: `${dir}/`, css, ...shared };
-      const file = path.join(OUT, dir, 'index.html');
-      await mkdir(path.dirname(file), { recursive: true });
-      await writeFile(file, preview.render(ctx));
-      written.push(file);
-    }
-  }
-  return written;
 }
 
 async function writePages(inputs, siteUrl) {
@@ -124,7 +89,6 @@ async function writePages(inputs, siteUrl) {
     await writeFile(file, renderPage(ctx));
     written.push(file);
   }
-  written.push(...await writePreviewPages(inputs, { siteUrl, year, jsHash }));
   await writeFile(path.join(OUT, 'assets', 'site.js'), js);
   return written;
 }
