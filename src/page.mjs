@@ -1,10 +1,6 @@
 // HTML templates for the landing page and the 404 page. Every string from a locale file goes through esc().
+import { seatMark, tablePlan } from './brand.mjs';
 
-export const GEM = '<path d="M10 44 L38 20 L35 44 Z" fill="#E0911A"/><path d="M38 20 L60 44 L35 44 Z" fill="#F7A427"/>'
-  + '<path d="M38 20 L60 20 L60 44 Z" fill="#FFD48A"/><path d="M60 20 L82 20 L60 44 Z" fill="#FFE6B3"/>'
-  + '<path d="M82 20 L85 44 L60 44 Z" fill="#F7A427"/><path d="M82 20 L110 44 L85 44 Z" fill="#E0911A"/>'
-  + '<path d="M10 49 L35 49 L60 110 Z" fill="#8B939C"/><path d="M35 49 L60 49 L60 110 Z" fill="#6B737B"/>'
-  + '<path d="M60 49 L85 49 L60 110 Z" fill="#565D64"/><path d="M85 49 L110 49 L60 110 Z" fill="#3F454B"/>';
 export const ICON_OPEN = '<svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 export const ICON_CLOSE = '<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 // Simplified flags for the language switch, drawn inline so they look the same on every system (emoji flags do not render on Windows).
@@ -12,6 +8,9 @@ const FLAGS = {
   us: '<rect width="24" height="16" fill="#B22234"/><rect y="1.23" width="24" height="1.23" fill="#fff"/><rect y="3.69" width="24" height="1.23" fill="#fff"/><rect y="6.15" width="24" height="1.23" fill="#fff"/><rect y="8.61" width="24" height="1.23" fill="#fff"/><rect y="11.07" width="24" height="1.23" fill="#fff"/><rect y="13.53" width="24" height="1.23" fill="#fff"/><rect width="9.6" height="8.6" fill="#3C3B6E"/><circle cx="1.6" cy="1.5" r=".5" fill="#fff"/><circle cx="3.7" cy="1.5" r=".5" fill="#fff"/><circle cx="5.8" cy="1.5" r=".5" fill="#fff"/><circle cx="7.9" cy="1.5" r=".5" fill="#fff"/><circle cx="1.6" cy="3.4" r=".5" fill="#fff"/><circle cx="3.7" cy="3.4" r=".5" fill="#fff"/><circle cx="5.8" cy="3.4" r=".5" fill="#fff"/><circle cx="7.9" cy="3.4" r=".5" fill="#fff"/><circle cx="1.6" cy="5.3" r=".5" fill="#fff"/><circle cx="3.7" cy="5.3" r=".5" fill="#fff"/><circle cx="5.8" cy="5.3" r=".5" fill="#fff"/><circle cx="7.9" cy="5.3" r=".5" fill="#fff"/><circle cx="1.6" cy="7.2" r=".5" fill="#fff"/><circle cx="3.7" cy="7.2" r=".5" fill="#fff"/><circle cx="5.8" cy="7.2" r=".5" fill="#fff"/><circle cx="7.9" cy="7.2" r=".5" fill="#fff"/>',
   br: '<rect width="24" height="16" fill="#009C3B"/><path d="M12 2 22 8 12 14 2 8Z" fill="#FFDF00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/>',
 };
+const WORDMARK = '<span class="wordmark"><b>Forge</b> Innovation</span>';
+// The figure's run on graphite: grey points, then the gold line.
+const SIGNAL_STOPS = [[0.45, [160, 168, 176], 0.6], [0.9, [247, 164, 39], 0.95]];
 export const SECTIONS = ['role', 'group', 'problems', 'method', 'how'];
 
 /** Escapes text for HTML element content and double-quoted attributes. */
@@ -88,7 +87,7 @@ function head(ctx) {
 <meta name="description" content="${esc(t.meta.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="${ctx.config.themeColor}">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(ctx.config.siteName)}">
 <meta property="og:title" content="${esc(t.meta.title)}">
@@ -100,8 +99,7 @@ ${seoTags(ctx)}
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
-<link rel="preload" href="${root}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script>${bootScript(ctx)}</script>
 <style>${ctx.css}</style>
 <script src="${root}assets/site.js?v=${ctx.jsHash}" defer></script>
@@ -127,9 +125,9 @@ function header(ctx) {
   const { t } = ctx;
   const links = SECTIONS.map((id) => `<a href="#${id}">${esc(t.nav[id])}</a>`).join('\n');
   return `<a class="skip" id="top" href="#main">${esc(t.ui.skip)}</a>
-<header class="site-header" data-header>
+<header class="site-header plate" data-header>
 <div class="wrap header-bar">
-<a class="brand" href="${homeHref(ctx, ctx.lang)}" aria-label="${esc(t.ui.home)}"><svg viewBox="0 0 120 120" aria-hidden="true">${GEM}</svg><span class="wordmark" aria-hidden="true">FORGE <em>INNOVATION</em></span></a>
+<a class="brand" href="${homeHref(ctx, ctx.lang)}" aria-label="${esc(t.ui.home)}">${seatMark()}${WORDMARK}</a>
 <div class="header-actions">
 ${langSwitch(ctx)}
 <a class="btn btn--sm header-cta" ${ctaAttrs(ctx)}>${esc(t.nav.cta)}</a>
@@ -145,16 +143,21 @@ ${links}
 
 function hero(ctx) {
   const h = ctx.t.hero;
-  return `<section class="wrap hero" aria-labelledby="hero-title">
+  return `<section class="plate" aria-labelledby="hero-title">
+<div class="wrap hero">
+<div class="hero__copy">
 <p class="eyebrow">${esc(h.eyebrow)}</p>
-<h1 class="hero__title" id="hero-title"><span>${esc(h.line1)}</span> <span class="tone-lead">${esc(h.line2)}</span> <span>${esc(h.line3)} <span class="tone-gold">${esc(h.line3Gold)}</span></span></h1>
+<h1 class="hero__title" id="hero-title"><span>${esc(h.line1)}</span> <span>${esc(h.line2)}</span> <span>${esc(h.line3)}</span></h1>
 <p class="hero__sub">${esc(h.sub)}</p>
 <div class="hero__ctas">
 <a class="btn" ${ctaAttrs(ctx)}>${esc(h.ctaPrimary)}</a>
 </div>
+</div>
+${tablePlan(esc(h.tableAlt))}
+</div>
 </section>
-<figure class="signal" aria-hidden="true">
-<div class="signal__stage"><canvas data-signal></canvas><div class="signal__bar"></div></div>
+<figure class="signal plate" aria-hidden="true">
+<div class="signal__stage"><canvas data-signal data-signal-stops="${JSON.stringify(SIGNAL_STOPS)}"></canvas></div>
 <div class="wrap signal__labels"><span>${esc(ctx.t.signal.problems)}</span><span>${esc(ctx.t.signal.intelligence)}</span><span>${esc(ctx.t.signal.opportunities)}</span></div>
 </figure>`;
 }
@@ -180,15 +183,15 @@ ${items}
 /** What the virtual Chief AI Officer is responsible for. */
 function role(ctx) {
   const r = ctx.t.role;
-  const cards = r.items.map((p) => `<article class="gap reveal"><h3>${esc(p.title)}</h3><p class="gap__text">${esc(p.text)}</p></article>`).join('\n');
-  return `<section class="band role" id="role" aria-labelledby="role-title">
+  const cards = r.items.map((p) => `<article class="duty reveal"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></article>`).join('\n');
+  return `<section class="band" id="role" aria-labelledby="role-title">
 <div class="wrap section">
 <div class="section-head">
 <p class="eyebrow">${esc(r.eyebrow)}</p>
 <h2 id="role-title">${esc(r.title)}</h2>
 <p class="lede">${esc(r.body)}</p>
 </div>
-<div class="gaps">
+<div class="duties">
 ${cards}
 </div>
 </div>
@@ -217,7 +220,8 @@ function wallRow(ctx, { id, label, entities, reverse, duration }) {
 
 function group(ctx) {
   const g = ctx.t.group;
-  return `<section class="wrap section" id="group" aria-labelledby="group-title">
+  return `<section class="plate" id="group" aria-labelledby="group-title">
+<div class="wrap section">
 <div class="section-head">
 <p class="eyebrow">${esc(g.eyebrow)}</p>
 <h2 id="group-title">${esc(g.title)}</h2>
@@ -229,17 +233,18 @@ ${wallRow(ctx, { id: 'wall-schools', label: g.schools, entities: ctx.config.scho
 ${wallRow(ctx, { id: 'wall-companies', label: g.companies, entities: ctx.config.companies, reverse: true, duration: 60 })}
 </div>
 <p class="note wall__note">${esc(g.note)}</p>
+</div>
 </section>`;
 }
 
 function gaps(ctx) {
   const g = ctx.t.gaps;
-  const cards = g.items.map((item, i) => `<article class="gap reveal">
+  const cards = g.items.map((item, i) => `<article class="gap">
 <p class="gap__label">${i + 1} · ${esc(item.label)}</p>
-<h3>${esc(item.text)}</h3>
-<p class="gap__outcome"><span aria-hidden="true">→</span><span>${esc(item.outcome)}</span></p>
+<div class="gap__line gap__now"><span class="gap__open" aria-hidden="true"></span><h3>${esc(item.text)}</h3></div>
+<p class="gap__line gap__outcome"><span class="gap__seat" aria-hidden="true">→</span><span>${esc(item.outcome)}</span></p>
 </article>`).join('\n');
-  return `<section class="band" id="problems" aria-labelledby="gaps-title">
+  return `<section id="problems" aria-labelledby="gaps-title">
 <div class="wrap section">
 <div class="section-head">
 <p class="eyebrow">${esc(g.eyebrow)}</p>
@@ -248,7 +253,7 @@ function gaps(ctx) {
 </div>
 <div class="gaps">
 ${cards}
-<article class="gap gap--gold reveal">
+<article class="gap gap--whole">
 <p class="gap__label">${esc(g.umbrella.label)}</p>
 <h3>${esc(g.umbrella.text)}</h3>
 <p class="gap__outcome">${esc(g.umbrella.note)}</p>
@@ -261,13 +266,15 @@ ${cards}
 function method(ctx) {
   const m = ctx.t.method;
   const rows = m.items.map((p) => `<div class="principle reveal"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('\n');
-  return `<section class="wrap section section--tight-bottom" id="method" aria-labelledby="method-title">
+  return `<section class="band" id="method" aria-labelledby="method-title">
+<div class="wrap section">
 <div class="section-head">
 <p class="eyebrow">${esc(m.eyebrow)}</p>
 <h2 id="method-title">${esc(m.title)}</h2>
 </div>
 <div class="principles">
 ${rows}
+</div>
 </div>
 </section>`;
 }
@@ -309,14 +316,15 @@ ${items}
 
 function contact(ctx) {
   const c = ctx.t.contact;
-  return `<section class="band" id="contact" aria-labelledby="contact-title">
-<div class="wrap section">
+  return `<section class="plate" id="contact" aria-labelledby="contact-title">
+<div class="wrap section contact">
 <div class="split__head">
 <p class="eyebrow">${esc(c.eyebrow)}</p>
 <h2 class="contact-title" id="contact-title">${esc(c.title)}</h2>
 <p class="lede">${esc(c.body)}</p>
 <p><a class="btn" ${ctaAttrs(ctx)}>${esc(c.cta)}</a></p>
 </div>
+${seatMark('mark--large')}
 </div>
 </section>`;
 }
@@ -328,10 +336,10 @@ function footer(ctx) {
     const current = l === ctx.lang ? ' aria-current="page"' : '';
     return `<li><a href="${homeHref(ctx, l)}" hreflang="${l.hreflang}" lang="${l.code}" data-lang="${l.code.split('-')[0]}"${current}>${esc(l.name)}</a></li>`;
   }).join('');
-  return `<footer class="site-footer">
+  return `<footer class="site-footer plate plate--ink">
 <div class="wrap footer-grid">
 <div class="footer-brand">
-<span class="wordmark">FORGE <em>INNOVATION</em></span>
+<p class="footer-lock">${seatMark()}${WORDMARK}</p>
 <p class="footer-tagline">${esc(f.tagline)}</p>
 <p>${esc(f.about)}</p>
 </div>
@@ -339,10 +347,12 @@ function footer(ctx) {
 <div><h2 class="footer-title">${esc(f.contact)}</h2><ul><li><a ${ctaAttrs(ctx)}>${esc(f.contactLink)}</a></li></ul></div>
 <nav aria-label="${esc(f.language)}"><h2 class="footer-title">${esc(f.language)}</h2><ul>${langs}</ul></nav>
 </div>
+<div class="footer-rule">
 <div class="wrap footer-bar">
 <p>${esc(f.rights.replace('{year}', ctx.year))}</p>
 <p>${esc(f.privacy)} ${esc(f.marks)}</p>
 <a href="#top">${esc(f.top)} <span aria-hidden="true">↑</span></a>
+</div>
 </div>
 </footer>`;
 }
@@ -376,7 +386,7 @@ export function render404({ basePath, languages, locales, config }) {
 <meta name="robots" content="noindex">
 <title>404 · ${esc(config.siteName)}</title>
 <link rel="icon" href="${basePath}assets/favicon.svg" type="image/svg+xml">
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:40px;padding:24px;background:#0B0C0D;color:#F1F0ED;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}h1{margin:0 0 8px;font-size:28px}p{margin:0;color:#A6ABB3}a{color:#F7A427}a:focus-visible{outline:2px solid #F7A427;outline-offset:3px}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:40px;padding:24px;background:#26292D;color:#FDFDFC;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}h1{margin:0 0 8px;font-size:28px}p{margin:0;color:#C3C8CD}a{color:#F7A427}a:focus-visible{outline:2px solid #F7A427;outline-offset:3px}</style>
 </head>
 <body>
 ${blocks}

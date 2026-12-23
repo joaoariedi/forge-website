@@ -19,17 +19,17 @@
     "group": "O conselho",
     "problems": "Cinco lacunas",
     "method": "Método",
-    "how": "Como funciona",
+    "how": "Como trabalhamos",
     "cta": "Fale com o conselho"
   },
   "hero": {
     "eyebrow": "Chief AI Officer virtual",
     "line1": "Um Chief AI Officer",
     "line2": "para sua empresa,",
-    "line3": "com um",
-    "line3Gold": "conselho.",
+    "line3": "com um conselho.",
     "sub": "A Forge Innovation coloca um Chief AI Officer virtual (vCAIO) na mesa da sua liderança: um executivo sênior responsável pela agenda de IA e inovação, apoiado por um conselho de especialistas em IA, dados, segurança, governança e pesquisa. Sua empresa ganha direção executiva para se tornar nativa em IA, sem uma contratação em tempo integral.",
-    "ctaPrimary": "Fale com o conselho"
+    "ctaPrimary": "Fale com o conselho",
+    "tableAlt": "Uma mesa de liderança vista de cima: CEO, CFO, COO, CHRO, CIO, CISO e CMO, com o vCAIO ocupando a cadeira que estava vazia."
   },
   "signal": {
     "problems": "Problemas",
@@ -104,36 +104,36 @@
     ]
   },
   "how": {
-    "eyebrow": "Como funciona",
-    "title": "Do primeiro diagnóstico a uma cadeira na sua mesa.",
-    "body": "O diagnóstico vale por si só. Se você continuar, o vCAIO atua em contrato recorrente, e cada implementação tem escopo e preço próprios.",
+    "eyebrow": "Como trabalhamos",
+    "title": "Cinco fases, lideradas pelo seu vCAIO.",
+    "body": "Você nunca compra o projeto inteiro de uma vez. Cada fase tem escopo, preço e decisão próprios.",
     "items": [
       {
-        "title": "Diagnóstico",
-        "text": "Mapeamos as cinco lacunas e as decisões que elas estão travando."
+        "title": "Mapeamento",
+        "text": "Mapeamos a necessidade e delimitamos o problema com quem convive com ele."
       },
       {
-        "title": "Roadmap",
-        "text": "O conselho define prioridades, e a sua liderança aprova o plano."
+        "title": "Assessment",
+        "text": "O conselho completo examina o problema e entrega um diagnóstico."
       },
       {
-        "title": "vCAIO em exercício",
-        "text": "O seu vCAIO entra na rotina da liderança e assume a agenda de IA."
+        "title": "Desenho e orçamento",
+        "text": "Desenhamos a solução e orçamos toda a cadeia de entrega."
       },
       {
-        "title": "Implementação",
-        "text": "Parceiros credenciados executam o plano sob a direção do vCAIO."
+        "title": "Entrega",
+        "text": "Implementamos com parceiros credenciados, sob um único plano."
       },
       {
         "title": "Medição",
-        "text": "Os resultados são medidos em relação ao plano e reportados à diretoria."
+        "text": "Medimos o resultado em relação ao que foi desenhado."
       }
     ]
   },
   "network": {
     "eyebrow": "Quem entrega",
     "title": "O vCAIO lidera. Uma rede credenciada implementa conosco.",
-    "body": "Direção e implementação continuam conectadas. Para cada iniciativa escolhemos os parceiros, apresentamos um orçamento único para toda a cadeia, lideramos o trabalho e medimos o resultado.",
+    "body": "A Forge implementa com uma rede de parceiros credenciados. Para cada problema escolhemos os parceiros, apresentamos um orçamento único para toda a cadeia, lideramos o trabalho e medimos o resultado.",
     "items": [
       {
         "title": "Um orçamento",
@@ -144,15 +144,15 @@
         "text": "Os parceiros respondem a você e à Forge. Você não coordena fornecedores."
       },
       {
-        "title": "Medido em relação ao plano",
-        "text": "O conselho que definiu o plano mede o resultado."
+        "title": "Medido em relação ao desenho",
+        "text": "O conselho que desenhou a solução mede o resultado."
       }
     ]
   },
   "contact": {
     "eyebrow": "Comece aqui",
     "title": "Dê à IA uma cadeira na sua mesa.",
-    "body": "Conte em que ponto a sua empresa está e o que preocupa você nos próximos dois anos. Se um vCAIO for a resposta certa, vamos propor um diagnóstico. Se não for, diremos.",
+    "body": "Conte em que ponto a sua empresa está e o que preocupa você nos próximos dois anos. Se um vCAIO for a resposta certa, vamos propor um mapeamento como primeiro passo. Se não for, diremos.",
     "whatsappText": "Olá, gostaria de conversar sobre um vCAIO para a minha empresa.",
     "cta": "Fale com a equipe"
   },

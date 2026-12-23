@@ -8,6 +8,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { checkParity, flattenKeys, minifyCss, rootFor } from '../build.mjs';
+import { seatMark } from '../src/brand.mjs';
+import { esc } from '../src/page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = mkdtempSync(path.join(os.tmpdir(), 'forge-site-test-'));
@@ -145,7 +147,7 @@ test('the build serves only the default site', () => {
 test('the hero keeps a single primary call to action', () => {
   for (const file of Object.values(PAGES)) {
     const html = read(file);
-    const hero = html.slice(html.indexOf('class="wrap hero"'), html.indexOf('<figure class="signal"'));
+    const hero = html.slice(html.indexOf('class="wrap hero"'), html.indexOf('<figure class="signal'));
     assert.equal((hero.match(/<a /g) || []).length, 1, file);
     assert.ok(hero.includes('class="btn"'), file);
     assert.ok(!hero.includes('link-arrow'), file);
@@ -216,4 +218,32 @@ test('the vCAIO offer appears in reading order, in both languages', () => {
 
 test('the former company name is gone from every page', () => {
   for (const file of [...Object.values(PAGES), '404.html']) assert.doesNotMatch(read(file), /forge\s*(<em>)?\s*consulting(?!\.tech)/i);
+});
+
+test('the hero shows the vCAIO taking the one open seat, described in the page language', () => {
+  for (const [code, file] of Object.entries(PAGES)) {
+    const html = read(file);
+    const { hero } = readJson(`src/i18n/${code === 'en' ? 'en' : 'pt-BR'}.json`);
+    assert.ok(html.includes(`role="img" aria-label="${esc(hero.tableAlt)}"`), file);
+    assert.equal(html.split('class="plan__open"').length - 1, 1, file);
+    assert.equal(html.split('class="plan__forge"').length - 1, 1, file);
+  }
+});
+
+test('every gap is paired with what replaces it', () => {
+  for (const file of Object.values(PAGES)) {
+    const html = read(file);
+    for (const part of ['class="gap__open"', 'class="gap__seat"']) assert.equal(html.split(part).length - 1, 5, `${file} ${part}`);
+  }
+});
+
+test('the workflow keeps its five phases, from mapping to measurement', () => {
+  const titles = (name) => readJson(`src/i18n/${name}.json`).how.items.map((p) => p.title);
+  assert.deepEqual(titles('en'), ['Mapping', 'Assessment', 'Design and budget', 'Delivery', 'Measurement']);
+  assert.deepEqual(titles('pt-BR'), ['Mapeamento', 'Assessment', 'Desenho e orçamento', 'Entrega', 'Medição']);
+});
+
+test('seatMark adds an optional modifier class', () => {
+  assert.match(seatMark(), /^<svg class="mark" /);
+  assert.match(seatMark('mark--large'), /^<svg class="mark mark--large" /);
 });

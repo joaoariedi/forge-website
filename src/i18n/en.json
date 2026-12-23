@@ -19,17 +19,17 @@
     "group": "The council",
     "problems": "Five gaps",
     "method": "Method",
-    "how": "How it works",
+    "how": "How we work",
     "cta": "Talk to the council"
   },
   "hero": {
     "eyebrow": "Virtual Chief AI Officer",
     "line1": "A Chief AI Officer",
     "line2": "for your company,",
-    "line3": "backed by a",
-    "line3Gold": "council.",
+    "line3": "backed by a council.",
     "sub": "Forge Innovation puts a virtual Chief AI Officer (vCAIO) at your leadership table: a senior executive who owns the AI and innovation agenda, backed by a council of specialists in AI, data, security, governance and research. You get C-level direction to become AI-native without a full-time hire.",
-    "ctaPrimary": "Talk to the council"
+    "ctaPrimary": "Talk to the council",
+    "tableAlt": "A leadership table seen from above: CEO, CFO, COO, CHRO, CIO, CISO and CMO, with the vCAIO taking the seat that was empty."
   },
   "signal": {
     "problems": "Problems",
@@ -104,36 +104,36 @@
     ]
   },
   "how": {
-    "eyebrow": "How it works",
-    "title": "From a first diagnosis to a seat at your table.",
-    "body": "The diagnosis stands on its own. If you continue, the vCAIO works under a recurring contract, and each implementation is scoped and priced separately.",
+    "eyebrow": "How we work",
+    "title": "Five phases, led by your vCAIO.",
+    "body": "You never buy the whole project at once. Each phase is scoped, priced and decided separately.",
     "items": [
       {
-        "title": "Diagnosis",
-        "text": "We map the five gaps and the decisions they are holding back."
+        "title": "Mapping",
+        "text": "We map the need and frame the problem with the people who live with it."
       },
       {
-        "title": "Roadmap",
-        "text": "The council sets priorities, and your leadership approves the plan."
+        "title": "Assessment",
+        "text": "The full council examines the problem and delivers a diagnosis."
       },
       {
-        "title": "vCAIO in office",
-        "text": "Your vCAIO joins the leadership routine and owns the AI agenda."
+        "title": "Design and budget",
+        "text": "We design the solution and price the whole delivery chain."
       },
       {
-        "title": "Implementation",
-        "text": "Accredited partners carry out the plan under the vCAIO's direction."
+        "title": "Delivery",
+        "text": "We implement it with accredited partners, under one plan."
       },
       {
         "title": "Measurement",
-        "text": "Results are measured against the plan and reported to the board."
+        "text": "We measure the result against what was designed."
       }
     ]
   },
   "network": {
     "eyebrow": "Who delivers",
     "title": "The vCAIO leads. An accredited network implements with us.",
-    "body": "Direction and implementation stay connected. For each initiative we choose the partners, present one budget for the whole chain, lead the work and measure the result.",
+    "body": "Forge implements with a network of accredited partners. For each problem we choose the partners, present one budget for the whole chain, lead the work and measure the result.",
     "items": [
       {
         "title": "One budget",
@@ -144,15 +144,15 @@
         "text": "Partners report to you and to Forge. You do not coordinate vendors."
       },
       {
-        "title": "Measured against the plan",
-        "text": "The council that set the plan measures the result."
+        "title": "Measured against the design",
+        "text": "The council that designed the solution measures the result."
       }
     ]
   },
   "contact": {
     "eyebrow": "Start here",
     "title": "Give AI a seat at your table.",
-    "body": "Tell us where your company stands and what worries you about the next two years. If a vCAIO is the right answer, we will propose a diagnosis. If it is not, we will say so.",
+    "body": "Tell us where your company stands and what worries you about the next two years. If a vCAIO is the right answer, we will propose a mapping as the first step. If it is not, we will say so.",
     "whatsappText": "Hi, I would like to talk about a vCAIO for my company.",
     "cta": "Contact the team"
   },

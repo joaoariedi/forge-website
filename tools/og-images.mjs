@@ -9,7 +9,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { GEM, esc } from '../src/page.mjs';
+import { seatMark, tablePlan } from '../src/brand.mjs';
+import { esc } from '../src/page.mjs';
 
 const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
 
@@ -25,25 +26,30 @@ function card(t, lang, fonts) {
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
 ${fonts}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#0B0C0D;color:#F1F0ED;font-family:"Space Grotesk";position:relative;overflow:hidden}
-.top{position:absolute;left:72px;top:58px;display:flex;align-items:center;gap:16px}
-.top svg{width:46px;height:46px}
-.wm{font-weight:700;font-size:28px;letter-spacing:.02em}
-.wm em{font-style:normal;color:#F7A427}
-.ey{position:absolute;left:72px;top:170px;font:400 20px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:#F7A427}
-h1{position:absolute;left:68px;top:216px;font-size:98px;line-height:1.02;font-weight:700;letter-spacing:-.035em;white-space:nowrap}
-h1 span{display:block}.l{color:#9BA3AC}.g{display:inline;color:#F7A427}
-.bar{position:absolute;inset:auto 0 0;height:12px;background:linear-gradient(92deg,#5B6269 0%,#8A7447 45%,#F7A427 78%,#FFD48A 100%)}
+body{width:1200px;height:630px;background:#26292D;color:#FDFDFC;font-family:"Hanken Grotesk";position:relative;overflow:hidden}
+.top{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:16px;font-size:36px;letter-spacing:-.02em}
+.top b{font-weight:800}
+.top .mark{width:48px;height:48px}
+.mark__table{fill:#FDFDFC}.mark__seat{fill:#F7A427}
+.ey{position:absolute;left:64px;top:206px;font-size:26px;font-weight:600;color:#C3C8CD}
+h1{position:absolute;left:62px;top:256px;font-size:71px;line-height:1.06;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+h1 span{display:block}
+.plan{position:absolute;right:36px;top:142px;width:430px;height:auto}
+.plan__table{fill:#8E969E;opacity:.42}.plan__seat{fill:#474C52}.plan__open{fill:none}
+.plan__label{font:600 15px "Hanken Grotesk";fill:#FDFDFC}
+.plan__forge .plan__seat,.plan__forge .plan__label{fill:#F7A427}
 </style></head><body>
-<div class="top"><svg viewBox="0 0 120 120">${GEM}</svg><span class="wm">FORGE <em>INNOVATION</em></span></div>
+<div class="top">${seatMark()}<span><b>Forge</b> Innovation</span></div>
 <p class="ey">${esc(h.eyebrow)}</p>
-<h1><span>${esc(h.line1)}</span><span class="l">${esc(h.line2)}</span><span>${esc(h.line3)} <span class="g">${esc(h.line3Gold)}</span></span></h1>
-<div class="bar"></div></body></html>`;
+<h1><span>${esc(h.line1)}</span><span>${esc(h.line2)}</span><span>${esc(h.line3)}</span></h1>
+${tablePlan('')}</body></html>`;
 }
 
+// Where the headline must end so it never runs into the table drawing on its right.
+const HEADLINE_LIMIT = 740;
+
 const DESIGNS = {
-  production: { card, file: (t) => t.meta.ogImage, faces: [['Space Grotesk', 'space-grotesk.woff2', '400 700'], ['JetBrains Mono', 'jetbrains-mono.woff2', '400']],
-    checks: ['700 98px "Space Grotesk"', '20px "JetBrains Mono"'] },
+  production: { card, file: (t) => t.meta.ogImage, faces: [['Hanken Grotesk', 'hanken-grotesk.woff2', '400 800']], checks: ['700 71px "Hanken Grotesk"'] },
 };
 
 async function renderDesign(page, config, design) {
@@ -57,7 +63,7 @@ async function renderDesign(page, config, design) {
       return { fonts: checks.every((c) => document.fonts.check(c)), right: Math.round(h1.right) };
     }, design.checks);
     if (!state.fonts) throw new Error(`Fonts did not load for ${lang.code}; the image would use a fallback face.`);
-    if (state.right > 1140) throw new Error(`Headline for ${lang.code} is ${state.right}px wide; it must end before 1140px. Shorten it or lower the h1 size.`);
+    if (state.right > HEADLINE_LIMIT) throw new Error(`Headline for ${lang.code} ends at ${state.right}px; it must end before ${HEADLINE_LIMIT}px. Shorten it or lower the h1 size.`);
     const out = path.join(SRC, 'assets', design.file(t));
     await page.screenshot({ path: out });
     console.log(`wrote ${path.relative(process.cwd(), out)} (headline ends at ${state.right}px)`);
