@@ -35,7 +35,7 @@ h1{position:absolute;left:68px;top:216px;font-size:98px;line-height:1.02;font-we
 h1 span{display:block}.l{color:#9BA3AC}.g{display:inline;color:#F7A427}
 .bar{position:absolute;inset:auto 0 0;height:12px;background:linear-gradient(92deg,#5B6269 0%,#8A7447 45%,#F7A427 78%,#FFD48A 100%)}
 </style></head><body>
-<div class="top"><svg viewBox="0 0 120 120">${GEM}</svg><span class="wm">FORGE <em>CONSULTING</em></span></div>
+<div class="top"><svg viewBox="0 0 120 120">${GEM}</svg><span class="wm">FORGE <em>INNOVATION</em></span></div>
 <p class="ey">${esc(h.eyebrow)}</p>
 <h1><span>${esc(h.line1)}</span><span class="l">${esc(h.line2)}</span><span>${esc(h.line3)} <span class="g">${esc(h.line3Gold)}</span></span></h1>
 <div class="bar"></div></body></html>`;

@@ -12,7 +12,7 @@ const FLAGS = {
   us: '<rect width="24" height="16" fill="#B22234"/><rect y="1.23" width="24" height="1.23" fill="#fff"/><rect y="3.69" width="24" height="1.23" fill="#fff"/><rect y="6.15" width="24" height="1.23" fill="#fff"/><rect y="8.61" width="24" height="1.23" fill="#fff"/><rect y="11.07" width="24" height="1.23" fill="#fff"/><rect y="13.53" width="24" height="1.23" fill="#fff"/><rect width="9.6" height="8.6" fill="#3C3B6E"/><circle cx="1.6" cy="1.5" r=".5" fill="#fff"/><circle cx="3.7" cy="1.5" r=".5" fill="#fff"/><circle cx="5.8" cy="1.5" r=".5" fill="#fff"/><circle cx="7.9" cy="1.5" r=".5" fill="#fff"/><circle cx="1.6" cy="3.4" r=".5" fill="#fff"/><circle cx="3.7" cy="3.4" r=".5" fill="#fff"/><circle cx="5.8" cy="3.4" r=".5" fill="#fff"/><circle cx="7.9" cy="3.4" r=".5" fill="#fff"/><circle cx="1.6" cy="5.3" r=".5" fill="#fff"/><circle cx="3.7" cy="5.3" r=".5" fill="#fff"/><circle cx="5.8" cy="5.3" r=".5" fill="#fff"/><circle cx="7.9" cy="5.3" r=".5" fill="#fff"/><circle cx="1.6" cy="7.2" r=".5" fill="#fff"/><circle cx="3.7" cy="7.2" r=".5" fill="#fff"/><circle cx="5.8" cy="7.2" r=".5" fill="#fff"/><circle cx="7.9" cy="7.2" r=".5" fill="#fff"/>',
   br: '<rect width="24" height="16" fill="#009C3B"/><path d="M12 2 22 8 12 14 2 8Z" fill="#FFDF00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/>',
 };
-export const SECTIONS = ['group', 'problems', 'method', 'how', 'network'];
+export const SECTIONS = ['role', 'group', 'problems', 'method', 'how'];
 
 /** Escapes text for HTML element content and double-quoted attributes. */
 export function esc(value) {
@@ -108,7 +108,7 @@ ${seoTags(ctx)}
 </head>`;
 }
 
-/** The "Bring us a problem" actions open a WhatsApp chat with a message in the page's language. */
+/** Every call to action opens a WhatsApp chat with a message in the page's language. */
 export function ctaAttrs(ctx) {
   const url = `https://wa.me/${ctx.config.whatsapp}?text=${encodeURIComponent(ctx.t.contact.whatsappText)}`;
   return `href="${esc(url)}" target="_blank" rel="noopener"`;
@@ -129,7 +129,7 @@ function header(ctx) {
   return `<a class="skip" id="top" href="#main">${esc(t.ui.skip)}</a>
 <header class="site-header" data-header>
 <div class="wrap header-bar">
-<a class="brand" href="${homeHref(ctx, ctx.lang)}" aria-label="${esc(t.ui.home)}"><svg viewBox="0 0 120 120" aria-hidden="true">${GEM}</svg><span class="wordmark" aria-hidden="true">FORGE <em>CONSULTING</em></span></a>
+<a class="brand" href="${homeHref(ctx, ctx.lang)}" aria-label="${esc(t.ui.home)}"><svg viewBox="0 0 120 120" aria-hidden="true">${GEM}</svg><span class="wordmark" aria-hidden="true">FORGE <em>INNOVATION</em></span></a>
 <div class="header-actions">
 ${langSwitch(ctx)}
 <a class="btn btn--sm header-cta" ${ctaAttrs(ctx)}>${esc(t.nav.cta)}</a>
@@ -157,6 +157,42 @@ function hero(ctx) {
 <div class="signal__stage"><canvas data-signal></canvas><div class="signal__bar"></div></div>
 <div class="wrap signal__labels"><span>${esc(ctx.t.signal.problems)}</span><span>${esc(ctx.t.signal.intelligence)}</span><span>${esc(ctx.t.signal.opportunities)}</span></div>
 </figure>`;
+}
+
+/** The market argument: a statement on the left, what it takes to compete on the right. */
+function why(ctx) {
+  const w = ctx.t.why;
+  const items = w.items.map((p) => `<li><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join('\n');
+  return `<section id="why" aria-labelledby="why-title">
+<div class="wrap section split">
+<div class="split__head">
+<p class="eyebrow">${esc(w.eyebrow)}</p>
+<h2 id="why-title">${esc(w.title)}</h2>
+<p class="lede">${esc(w.body)}</p>
+</div>
+<ul class="ticks">
+${items}
+</ul>
+</div>
+</section>`;
+}
+
+/** What the virtual Chief AI Officer is responsible for. */
+function role(ctx) {
+  const r = ctx.t.role;
+  const cards = r.items.map((p) => `<article class="gap reveal"><h3>${esc(p.title)}</h3><p class="gap__text">${esc(p.text)}</p></article>`).join('\n');
+  return `<section class="band role" id="role" aria-labelledby="role-title">
+<div class="wrap section">
+<div class="section-head">
+<p class="eyebrow">${esc(r.eyebrow)}</p>
+<h2 id="role-title">${esc(r.title)}</h2>
+<p class="lede">${esc(r.body)}</p>
+</div>
+<div class="gaps">
+${cards}
+</div>
+</div>
+</section>`;
 }
 
 function logoSet(ctx, entities, labelId, hidden) {
@@ -295,7 +331,7 @@ function footer(ctx) {
   return `<footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand">
-<span class="wordmark">FORGE <em>CONSULTING</em></span>
+<span class="wordmark">FORGE <em>INNOVATION</em></span>
 <p class="footer-tagline">${esc(f.tagline)}</p>
 <p>${esc(f.about)}</p>
 </div>
@@ -313,7 +349,7 @@ function footer(ctx) {
 
 /** Renders one language version of the landing page. */
 export function renderPage(ctx) {
-  const main = [hero, group, gaps, method, how, network, contact].map((fn) => fn(ctx)).join('\n');
+  const main = [hero, why, role, group, gaps, method, how, network, contact].map((fn) => fn(ctx)).join('\n');
   return `${head(ctx)}
 <body>
 ${header(ctx)}

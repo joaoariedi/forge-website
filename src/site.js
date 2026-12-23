@@ -1,4 +1,4 @@
-// Forge Consulting landing page: menu, language preference, logo strips and the signal figure.
+// Forge Innovation landing page: menu, language preference, logo strips and the signal figure.
 // Loaded with `defer`; the page is complete without it.
 (function () {
   'use strict';

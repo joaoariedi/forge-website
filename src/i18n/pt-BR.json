@@ -1,35 +1,35 @@
 {
   "meta": {
     "ogLocale": "pt_BR",
-    "title": "Forge Consulting · Inteligência organizacional nativa em IA",
-    "description": "Grupo sênior que implementa as fundações para IA agêntica: inteligência de negócio, gestão do conhecimento e decisões orientadas por dados.",
+    "title": "Forge Innovation · Chief AI Officer virtual (vCAIO)",
+    "description": "Um Chief AI Officer virtual (vCAIO) para a sua empresa, com um conselho de especialistas seniores. Direção executiva de IA sem contratação em tempo integral.",
     "ogImage": "og-pt.png",
-    "ogImageAlt": "Forge Consulting. Transformamos problemas complexos em oportunidades."
+    "ogImageAlt": "Forge Innovation. Um Chief AI Officer para a sua empresa, com um conselho."
   },
   "ui": {
     "skip": "Pular para o conteúdo",
-    "home": "Forge Consulting, página inicial",
+    "home": "Forge Innovation, página inicial",
     "sections": "Seções",
     "language": "Idioma",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu"
   },
   "nav": {
-    "group": "O grupo",
+    "role": "O papel",
+    "group": "O conselho",
     "problems": "Cinco lacunas",
     "method": "Método",
-    "how": "Como trabalhamos",
-    "network": "Rede",
-    "cta": "Traga um problema"
+    "how": "Como funciona",
+    "cta": "Fale com o conselho"
   },
   "hero": {
-    "eyebrow": "Inteligência organizacional nativa em IA",
-    "line1": "Transformamos",
-    "line2": "problemas complexos",
-    "line3": "em",
-    "line3Gold": "oportunidades.",
-    "sub": "A maioria dos projetos de IA trava no que falta por baixo: inteligência de negócio, gestão do conhecimento e decisões orientadas por dados. A Forge é um grupo sênior que implementa essas fundações com sua rede credenciada e depois coloca IA agêntica e otimização de processos para trabalhar sobre elas.",
-    "ctaPrimary": "Traga um problema"
+    "eyebrow": "Chief AI Officer virtual",
+    "line1": "Um Chief AI Officer",
+    "line2": "para sua empresa,",
+    "line3": "com um",
+    "line3Gold": "conselho.",
+    "sub": "A Forge Innovation coloca um Chief AI Officer virtual (vCAIO) na mesa da sua liderança: um executivo sênior responsável pela agenda de IA e inovação, apoiado por um conselho de especialistas em IA, dados, segurança, governança e pesquisa. Sua empresa ganha direção executiva para se tornar nativa em IA, sem uma contratação em tempo integral.",
+    "ctaPrimary": "Fale com o conselho"
   },
   "signal": {
     "problems": "Problemas",
@@ -37,9 +37,9 @@
     "opportunities": "Oportunidades"
   },
   "group": {
-    "eyebrow": "O grupo",
-    "title": "Escolas e setores diferentes, uma só mesa.",
-    "body": "Nossa equipe une pesquisa acadêmica e experiência operacional em diversos setores. Os problemas mais difíceis atravessam disciplinas, e o nosso jeito de trabalhar também.",
+    "eyebrow": "O conselho",
+    "title": "Um executivo na sua mesa, um conselho por trás.",
+    "body": "O seu vCAIO nunca decide sozinho. O conselho une pesquisa acadêmica e experiência operacional em diversos setores, para que uma pergunta difícil receba a resposta de todas as disciplinas que ela envolve.",
     "schools": "Formados em",
     "companies": "Problemas resolvidos em",
     "note": "Os nomes indicam onde membros do grupo estudaram, pesquisaram ou trabalharam. Não implicam endosso dessas instituições."
@@ -104,36 +104,36 @@
     ]
   },
   "how": {
-    "eyebrow": "Como trabalhamos",
-    "title": "Cinco fases, cada uma contratada separadamente.",
-    "body": "Você nunca compra o projeto inteiro de uma vez. Cada fase tem escopo, preço e decisão próprios.",
+    "eyebrow": "Como funciona",
+    "title": "Do primeiro diagnóstico a uma cadeira na sua mesa.",
+    "body": "O diagnóstico vale por si só. Se você continuar, o vCAIO atua em contrato recorrente, e cada implementação tem escopo e preço próprios.",
     "items": [
       {
-        "title": "Mapeamento",
-        "text": "Mapeamos a necessidade e delimitamos o problema com quem convive com ele."
+        "title": "Diagnóstico",
+        "text": "Mapeamos as cinco lacunas e as decisões que elas estão travando."
       },
       {
-        "title": "Assessment",
-        "text": "O grupo completo examina o problema e entrega um diagnóstico."
+        "title": "Roadmap",
+        "text": "O conselho define prioridades, e a sua liderança aprova o plano."
       },
       {
-        "title": "Desenho e orçamento",
-        "text": "Desenhamos a solução e orçamos toda a cadeia de entrega."
+        "title": "vCAIO em exercício",
+        "text": "O seu vCAIO entra na rotina da liderança e assume a agenda de IA."
       },
       {
-        "title": "Entrega",
-        "text": "Implementamos com parceiros credenciados, sob um único plano."
+        "title": "Implementação",
+        "text": "Parceiros credenciados executam o plano sob a direção do vCAIO."
       },
       {
         "title": "Medição",
-        "text": "Medimos o resultado em relação ao que foi desenhado."
+        "text": "Os resultados são medidos em relação ao plano e reportados à diretoria."
       }
     ]
   },
   "network": {
     "eyebrow": "Quem entrega",
-    "title": "O grupo lidera. Uma rede credenciada implementa conosco.",
-    "body": "A Forge implementa com uma rede de parceiros credenciados. Para cada problema escolhemos os parceiros, apresentamos um orçamento único para toda a cadeia, lideramos o trabalho e medimos o resultado.",
+    "title": "O vCAIO lidera. Uma rede credenciada implementa conosco.",
+    "body": "Direção e implementação continuam conectadas. Para cada iniciativa escolhemos os parceiros, apresentamos um orçamento único para toda a cadeia, lideramos o trabalho e medimos o resultado.",
     "items": [
       {
         "title": "Um orçamento",
@@ -144,21 +144,21 @@
         "text": "Os parceiros respondem a você e à Forge. Você não coordena fornecedores."
       },
       {
-        "title": "Medido em relação ao desenho",
-        "text": "O grupo que desenhou a solução mede o resultado."
+        "title": "Medido em relação ao plano",
+        "text": "O conselho que definiu o plano mede o resultado."
       }
     ]
   },
   "contact": {
     "eyebrow": "Comece aqui",
-    "title": "Traga um problema.",
-    "body": "Conte o que não está funcionando e quanto isso custa. Se for um problema para este grupo, diremos e proporemos uma primeira conversa.",
-    "whatsappText": "Olá, gostaria de trazer um problema para a Forge.",
+    "title": "Dê à IA uma cadeira na sua mesa.",
+    "body": "Conte em que ponto a sua empresa está e o que preocupa você nos próximos dois anos. Se um vCAIO for a resposta certa, vamos propor um diagnóstico. Se não for, diremos.",
+    "whatsappText": "Olá, gostaria de conversar sobre um vCAIO para a minha empresa.",
     "cta": "Fale com a equipe"
   },
   "footer": {
-    "tagline": "Soluções pra problemas complexos de negócio",
-    "about": "A Forge é um grupo sênior que implementa as fundações para IA agêntica e otimização de processos, junto com uma rede credenciada de parceiros.",
+    "tagline": "Chief AI Officer virtual, com um conselho por trás",
+    "about": "A Forge Innovation oferece liderança executiva em IA e inovação como serviço, junto com um conselho de especialistas seniores e uma rede credenciada de parceiros.",
     "sections": "Seções",
     "contact": "Contato",
     "contactLink": "Fale com a equipe pelo WhatsApp",
@@ -166,11 +166,61 @@
     "privacy": "Este site não usa cookies nem rastreadores. Ele só guarda a sua escolha de idioma, no seu próprio aparelho.",
     "marks": "Nomes e logotipos de universidades e empresas pertencem aos seus titulares.",
     "top": "Voltar ao topo",
-    "rights": "© {year} Forge Consulting"
+    "rights": "© {year} Forge Innovation"
   },
   "notFound": {
     "title": "Página não encontrada",
     "body": "A página que você procurou não está aqui.",
     "home": "Ir para a página inicial"
+  },
+  "why": {
+    "eyebrow": "Por que agora",
+    "title": "Concorrentes nativos em IA chegam com uma estrutura de custo menor.",
+    "body": "Empresas construídas sobre IA desde o primeiro dia conseguem oferecer mais produtos, com menos repasses e custos menores. Quando elas entram em mercados estabelecidos, esses mercados ficam lotados e a disputa vai para o preço. Quem ainda depende de trabalho manual e dados espalhados sente primeiro na margem.",
+    "items": [
+      {
+        "title": "Feche as lacunas",
+        "text": "Conhecimento, dados, automação, responsabilização e pessoas precisam estar em ordem antes que a IA dê retorno."
+      },
+      {
+        "title": "Opere com dados",
+        "text": "Decisões tomadas sobre medidas compartilhadas, com a evidência registrada."
+      },
+      {
+        "title": "Prepare as pessoas",
+        "text": "A IA muda funções existentes e cria outras. As equipes precisam de papéis, treinamento e um plano para as duas coisas."
+      }
+    ]
+  },
+  "role": {
+    "eyebrow": "O papel",
+    "title": "O que o seu vCAIO faz.",
+    "body": "As empresas de segurança tornaram esse modelo conhecido com o CISO virtual: liderança executiva como serviço. Nós o trazemos para IA e inovação.",
+    "items": [
+      {
+        "title": "Estratégia e roadmap de IA",
+        "text": "Decide onde a IA dá retorno primeiro e transforma isso em um plano com datas, aprovado pela sua liderança."
+      },
+      {
+        "title": "Fundações de dados",
+        "text": "Leva business intelligence e gestão do conhecimento ao ponto em que pessoas e agentes podem confiar neles."
+      },
+      {
+        "title": "Agentes e otimização de processos",
+        "text": "Escolhe quais processos redesenhar com IA e supervisiona os agentes que os executam."
+      },
+      {
+        "title": "Governança e risco",
+        "text": "Define quem responde por cada decisão de IA, o que fica registrado e o que exige a assinatura de uma pessoa."
+      },
+      {
+        "title": "Pessoas e novas funções",
+        "text": "Trabalha com o RH nos cargos que a IA cria e transforma, e no treinamento de quem vai ocupá-los."
+      },
+      {
+        "title": "Reporte ao conselho de administração",
+        "text": "Apresenta avanço, custo e resultado em linguagem de negócio."
+      }
+    ]
   }
 }

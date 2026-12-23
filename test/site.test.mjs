@@ -205,3 +205,15 @@ test('the figure keeps the dark design\'s colours when a page sets none', () => 
   assert.deepEqual(fills, particleStarts(150).map(original));
   assert.deepEqual(drawStillFrame('not json'), fills, 'an unreadable attribute falls back to the defaults');
 });
+
+test('the vCAIO offer appears in reading order, in both languages', () => {
+  for (const file of Object.values(PAGES)) {
+    const html = read(file);
+    const order = ['why', 'role', 'group', 'problems', 'method', 'how', 'network', 'contact'].map((id) => html.indexOf(`id="${id}"`));
+    assert.ok(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), `${file}: ${order}`);
+  }
+});
+
+test('the former company name is gone from every page', () => {
+  for (const file of [...Object.values(PAGES), '404.html']) assert.doesNotMatch(read(file), /forge\s*(<em>)?\s*consulting(?!\.tech)/i);
+});

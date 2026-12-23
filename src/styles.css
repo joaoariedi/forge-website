@@ -1,4 +1,4 @@
-/* Forge Consulting, option B. Mobile first: base = small, 640px = medium, 1024px = large, 1600px = extra large.
+/* Forge Innovation. Mobile first: base = small, 640px = medium, 1024px = large, 1600px = extra large.
    url("assets/…") paths are rewritten per page by build.mjs, because this file is inlined into each HTML page. */
 
 @font-face{font-family:"Space Grotesk";src:url("assets/fonts/space-grotesk.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -148,6 +148,10 @@ h3{text-wrap:balance}
 .gap--gold .gap__label{color:var(--gold-hi)}
 .gap--gold .gap__outcome{border-top-color:rgba(247,164,39,.35)}
 @media (min-width:640px){.gap{padding:26px}.gap h3{font-size:20px}}
+
+/* the role: same cards as the gaps, with a title and a description */
+.role .gap h3{flex:none}
+.gap__text{font-size:16px;line-height:1.5;color:var(--muted)}
 
 /* method */
 .principles{display:grid;column-gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}

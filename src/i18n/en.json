@@ -1,35 +1,35 @@
 {
   "meta": {
     "ogLocale": "en_US",
-    "title": "Forge Consulting · AI-native organizational intelligence",
-    "description": "A senior group that implements the foundations for agentic AI: business intelligence, knowledge management and data-driven decisions.",
+    "title": "Forge Innovation · Virtual Chief AI Officer (vCAIO)",
+    "description": "A virtual Chief AI Officer (vCAIO) for your company, backed by a council of senior specialists. C-level AI direction without a full-time hire.",
     "ogImage": "og-en.png",
-    "ogImageAlt": "Forge Consulting. We turn complex problems into opportunities."
+    "ogImageAlt": "Forge Innovation. A Chief AI Officer for your company, backed by a council."
   },
   "ui": {
     "skip": "Skip to content",
-    "home": "Forge Consulting, home",
+    "home": "Forge Innovation, home",
     "sections": "Sections",
     "language": "Language",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
   "nav": {
-    "group": "The group",
+    "role": "The role",
+    "group": "The council",
     "problems": "Five gaps",
     "method": "Method",
-    "how": "How we work",
-    "network": "Network",
-    "cta": "Bring us a problem"
+    "how": "How it works",
+    "cta": "Talk to the council"
   },
   "hero": {
-    "eyebrow": "AI-native organizational intelligence",
-    "line1": "We turn",
-    "line2": "complex problems",
-    "line3": "into",
-    "line3Gold": "opportunities.",
-    "sub": "Most AI projects stall on what is missing underneath: business intelligence, knowledge management and decisions driven by data. Forge is a senior group that implements those foundations with its accredited network, then puts agentic AI and process optimization to work on them.",
-    "ctaPrimary": "Bring us a problem"
+    "eyebrow": "Virtual Chief AI Officer",
+    "line1": "A Chief AI Officer",
+    "line2": "for your company,",
+    "line3": "backed by a",
+    "line3Gold": "council.",
+    "sub": "Forge Innovation puts a virtual Chief AI Officer (vCAIO) at your leadership table: a senior executive who owns the AI and innovation agenda, backed by a council of specialists in AI, data, security, governance and research. You get C-level direction to become AI-native without a full-time hire.",
+    "ctaPrimary": "Talk to the council"
   },
   "signal": {
     "problems": "Problems",
@@ -37,9 +37,9 @@
     "opportunities": "Opportunities"
   },
   "group": {
-    "eyebrow": "The group",
-    "title": "Different schools and industries, one table.",
-    "body": "Our team pairs academic research with operating experience across industries. The hardest problems cut across disciplines, and so does the way we work.",
+    "eyebrow": "The council",
+    "title": "One executive at your table, a council behind them.",
+    "body": "Your vCAIO never decides alone. The council pairs academic research with operating experience across industries, so a hard question gets an answer from every discipline it touches.",
     "schools": "Formed at",
     "companies": "Problems solved at",
     "note": "Names show where members of the group studied, researched or worked. They do not imply endorsement by these institutions."
@@ -104,36 +104,36 @@
     ]
   },
   "how": {
-    "eyebrow": "How we work",
-    "title": "Five phases, each contracted on its own.",
-    "body": "You never buy the whole project at once. Each phase is scoped, priced and decided separately.",
+    "eyebrow": "How it works",
+    "title": "From a first diagnosis to a seat at your table.",
+    "body": "The diagnosis stands on its own. If you continue, the vCAIO works under a recurring contract, and each implementation is scoped and priced separately.",
     "items": [
       {
-        "title": "Mapping",
-        "text": "We map the need and frame the problem with the people who live with it."
+        "title": "Diagnosis",
+        "text": "We map the five gaps and the decisions they are holding back."
       },
       {
-        "title": "Assessment",
-        "text": "The full group examines the problem and delivers a diagnosis."
+        "title": "Roadmap",
+        "text": "The council sets priorities, and your leadership approves the plan."
       },
       {
-        "title": "Design and budget",
-        "text": "We design the solution and price the whole delivery chain."
+        "title": "vCAIO in office",
+        "text": "Your vCAIO joins the leadership routine and owns the AI agenda."
       },
       {
-        "title": "Delivery",
-        "text": "We implement it with accredited partners, under one plan."
+        "title": "Implementation",
+        "text": "Accredited partners carry out the plan under the vCAIO's direction."
       },
       {
         "title": "Measurement",
-        "text": "We measure the result against what was designed."
+        "text": "Results are measured against the plan and reported to the board."
       }
     ]
   },
   "network": {
     "eyebrow": "Who delivers",
-    "title": "The group leads. An accredited network implements with us.",
-    "body": "Forge implements with a network of accredited partners. For each problem we choose the partners, present one budget for the whole chain, lead the work and measure the result.",
+    "title": "The vCAIO leads. An accredited network implements with us.",
+    "body": "Direction and implementation stay connected. For each initiative we choose the partners, present one budget for the whole chain, lead the work and measure the result.",
     "items": [
       {
         "title": "One budget",
@@ -144,21 +144,21 @@
         "text": "Partners report to you and to Forge. You do not coordinate vendors."
       },
       {
-        "title": "Measured against the design",
-        "text": "The group that designed the solution measures the result."
+        "title": "Measured against the plan",
+        "text": "The council that set the plan measures the result."
       }
     ]
   },
   "contact": {
     "eyebrow": "Start here",
-    "title": "Bring us a problem.",
-    "body": "Tell us what is not working and what it costs you. If it is a problem for this group, we will say so and propose a first conversation.",
-    "whatsappText": "Hi, I would like to bring a problem to Forge.",
+    "title": "Give AI a seat at your table.",
+    "body": "Tell us where your company stands and what worries you about the next two years. If a vCAIO is the right answer, we will propose a diagnosis. If it is not, we will say so.",
+    "whatsappText": "Hi, I would like to talk about a vCAIO for my company.",
     "cta": "Contact the team"
   },
   "footer": {
-    "tagline": "Solutions for complex business problems",
-    "about": "Forge is a senior group that implements the foundations for agentic AI and process optimization, together with an accredited network of partners.",
+    "tagline": "Virtual Chief AI Officer, backed by a council",
+    "about": "Forge Innovation provides executive AI and innovation leadership as a service, together with a council of senior specialists and an accredited network of partners.",
     "sections": "Sections",
     "contact": "Contact",
     "contactLink": "Contact the team on WhatsApp",
@@ -166,11 +166,61 @@
     "privacy": "This site uses no cookies and no trackers. It only remembers your language choice, on your own device.",
     "marks": "Names and logos of universities and companies belong to their owners.",
     "top": "Back to top",
-    "rights": "© {year} Forge Consulting"
+    "rights": "© {year} Forge Innovation"
   },
   "notFound": {
     "title": "Page not found",
     "body": "The page you were looking for is not here.",
     "home": "Go to the home page"
+  },
+  "why": {
+    "eyebrow": "Why now",
+    "title": "AI-native competitors arrive with a lower cost structure.",
+    "body": "Companies built on AI from day one can offer more products with fewer handoffs and lower costs. As they enter established markets, those markets get crowded and price becomes the battleground. Companies that still run on manual work and scattered data will feel it first in their margins.",
+    "items": [
+      {
+        "title": "Close the gaps",
+        "text": "Knowledge, data, automation, accountability and people have to be in order before AI pays off."
+      },
+      {
+        "title": "Run on data",
+        "text": "Decisions made on shared measures, with the evidence on record."
+      },
+      {
+        "title": "Prepare your people",
+        "text": "AI changes existing jobs and creates new ones. Teams need roles, training and a plan for both."
+      }
+    ]
+  },
+  "role": {
+    "eyebrow": "The role",
+    "title": "What your vCAIO does.",
+    "body": "Security firms made this model familiar with the virtual CISO: executive leadership as a service. We bring it to AI and innovation.",
+    "items": [
+      {
+        "title": "AI strategy and roadmap",
+        "text": "Decides where AI pays off first and turns it into a dated plan your leadership approves."
+      },
+      {
+        "title": "Data foundations",
+        "text": "Brings business intelligence and knowledge management to the point where people and agents can rely on them."
+      },
+      {
+        "title": "Agents and process optimization",
+        "text": "Chooses which processes to redesign with AI and oversees the agents that run them."
+      },
+      {
+        "title": "Governance and risk",
+        "text": "Sets who answers for each AI decision, what gets recorded and what needs a person's sign-off."
+      },
+      {
+        "title": "People and new roles",
+        "text": "Works with HR on the positions AI creates and changes, and on training for the people who fill them."
+      },
+      {
+        "title": "Board reporting",
+        "text": "Reports progress, cost and results to the board in business terms."
+      }
+    ]
   }
 }
