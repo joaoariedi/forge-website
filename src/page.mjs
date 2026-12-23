@@ -271,6 +271,7 @@ function method(ctx) {
 <div class="section-head">
 <p class="eyebrow">${esc(m.eyebrow)}</p>
 <h2 id="method-title">${esc(m.title)}</h2>
+<p class="lede">${esc(m.body)}</p>
 </div>
 <div class="principles">
 ${rows}

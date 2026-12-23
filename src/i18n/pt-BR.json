@@ -27,7 +27,7 @@
     "line1": "Um Chief AI Officer",
     "line2": "para sua empresa,",
     "line3": "com um conselho.",
-    "sub": "A Forge Innovation coloca um Chief AI Officer virtual (vCAIO) na mesa da sua liderança: um executivo sênior responsável pela agenda de IA e inovação, apoiado por um conselho de especialistas em IA, dados, segurança, governança e pesquisa. Sua empresa ganha direção executiva para se tornar nativa em IA, sem uma contratação em tempo integral.",
+    "sub": "A Forge Innovation é o seu departamento de inovação, fora da sua empresa. Um Chief AI Officer virtual (vCAIO) entra na mesa da sua liderança e responde pela agenda de inovação e IA, apoiado por um conselho de especialistas em IA, dados, segurança, governança e pesquisa. Sua empresa ganha direção executiva para inovar e se tornar nativa em IA, sem uma contratação em tempo integral.",
     "ctaPrimary": "Fale com o conselho",
     "tableAlt": "Uma mesa de liderança vista de cima: CEO, CFO, COO, CHRO, CIO, CISO e CMO, com o vCAIO ocupando a cadeira que estava vazia."
   },
@@ -39,7 +39,7 @@
   "group": {
     "eyebrow": "O conselho",
     "title": "Um executivo na sua mesa, um conselho por trás.",
-    "body": "O seu vCAIO nunca decide sozinho. O conselho une pesquisa acadêmica e experiência operacional em diversos setores, para que uma pergunta difícil receba a resposta de todas as disciplinas que ela envolve.",
+    "body": "O seu vCAIO nunca decide sozinho. Montamos o conselho de acordo com o que a sua empresa precisa. Ele une pesquisa acadêmica e experiência operacional em diversos setores, para que uma pergunta difícil receba a resposta de todas as disciplinas que ela envolve.",
     "schools": "Formados em",
     "companies": "Problemas resolvidos em",
     "note": "Os nomes indicam onde membros do grupo estudaram, pesquisaram ou trabalharam. Não implicam endosso dessas instituições."
@@ -84,6 +84,7 @@
   "method": {
     "eyebrow": "O método",
     "title": "Quatro princípios por trás de cada trabalho.",
+    "body": "Pensamos com você, testamos em pequena escala na sua empresa e só saímos de cada solução quando ela virou rotina.",
     "items": [
       {
         "title": "Comece pela decisão",
@@ -133,7 +134,7 @@
   "network": {
     "eyebrow": "Quem entrega",
     "title": "O vCAIO lidera. Uma rede credenciada implementa conosco.",
-    "body": "A Forge implementa com uma rede de parceiros credenciados. Para cada problema escolhemos os parceiros, apresentamos um orçamento único para toda a cadeia, lideramos o trabalho e medimos o resultado.",
+    "body": "A Forge implementa com uma rede de parceiros credenciados. Para cada problema escolhemos os parceiros, apresentamos um orçamento único para toda a cadeia, lideramos o trabalho e medimos o resultado. Se preferir, a sua própria equipe ou o seu consultor pode executar o que foi desenhado.",
     "items": [
       {
         "title": "Um orçamento",
@@ -195,7 +196,7 @@
   "role": {
     "eyebrow": "O papel",
     "title": "O que o seu vCAIO faz.",
-    "body": "As empresas de segurança tornaram esse modelo conhecido com o CISO virtual: liderança executiva como serviço. Nós o trazemos para IA e inovação.",
+    "body": "As empresas de segurança tornaram esse modelo conhecido com o CISO virtual: liderança executiva como serviço. Nós o trazemos para inovação e IA, em um ritmo regular: o seu vCAIO se reúne com a liderança toda semana nas empresas maiores e a cada quinze dias nas menores.",
     "items": [
       {
         "title": "Estratégia e roadmap de IA",
