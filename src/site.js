@@ -27,12 +27,13 @@
     });
   }
 
-  // Remember the chosen language so the English home page does not redirect a visitor back, and keep the section.
+  // Remember the chosen language so the English home page does not redirect a visitor back, and keep the section
+  // and any campaign parameters.
   function initLanguage() {
     document.querySelectorAll('[data-lang]').forEach(function (a) {
       a.addEventListener('click', function () {
         store('forge-lang', a.dataset.lang);
-        if (location.hash) a.href = a.href.split('#')[0] + location.hash;
+        a.href = a.href.split(/[?#]/)[0] + location.search + location.hash;
       });
     });
   }

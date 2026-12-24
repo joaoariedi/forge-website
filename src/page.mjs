@@ -50,7 +50,7 @@ function organizationNode(ctx, home) {
 function serviceNode(ctx, home, pageUrl) {
   const { t } = ctx;
   return { '@type': 'Service', '@id': pageUrl + '#service', name: t.hero.eyebrow, serviceType: 'Virtual Chief AI Officer', description: t.hero.note,
-    url: pageUrl, provider: { '@id': home + '#organization' }, audience: { '@type': 'BusinessAudience', audienceType: t.meta.audience } };
+    url: pageUrl, provider: { '@id': home + '#organization' }, areaServed: 'Worldwide', audience: { '@type': 'BusinessAudience', audienceType: t.meta.audience } };
 }
 
 /** schema.org graph: who publishes the site, the site itself, this language's page and the offer. */
@@ -123,10 +123,11 @@ ${seoTags(ctx)}
 </head>`;
 }
 
-/** Every call to action opens a WhatsApp chat; `message` tells client and partner leads apart. */
-export function ctaAttrs(ctx, message = ctx.t.contact.whatsappText) {
+/** Every call to action opens a WhatsApp chat; `message` tells client and partner leads apart.
+ *  `place` becomes data-cta, a stable name for measuring clicks once ads run. Nothing reads it today. */
+export function ctaAttrs(ctx, place, message = ctx.t.contact.whatsappText) {
   const url = `https://wa.me/${ctx.config.whatsapp}?text=${encodeURIComponent(message)}`;
-  return `href="${esc(url)}" target="_blank" rel="noopener"`;
+  return `href="${esc(url)}" target="_blank" rel="noopener" data-cta="${place}"`;
 }
 
 export function langSwitch(ctx) {
@@ -147,12 +148,12 @@ function header(ctx) {
 <a class="brand" href="${homeHref(ctx, ctx.lang)}" aria-label="${esc(t.ui.home)}">${seatMark()}${WORDMARK}</a>
 <div class="header-actions">
 ${langSwitch(ctx)}
-<a class="btn btn--sm header-cta" ${ctaAttrs(ctx)}>${esc(t.nav.cta)}</a>
+<a class="btn btn--sm header-cta" ${ctaAttrs(ctx, 'header')}>${esc(t.nav.cta)}</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="${esc(t.ui.openMenu)}" data-open-label="${esc(t.ui.openMenu)}" data-close-label="${esc(t.ui.closeMenu)}">${ICON_OPEN}${ICON_CLOSE}</button>
 </div>
 <nav class="site-nav" id="site-nav" aria-label="${esc(t.ui.sections)}">
 ${links}
-<a class="btn nav-cta" ${ctaAttrs(ctx)}>${esc(t.nav.cta)}</a>
+<a class="btn nav-cta" ${ctaAttrs(ctx, 'menu')}>${esc(t.nav.cta)}</a>
 </nav>
 </div>
 </header>`;
@@ -167,7 +168,7 @@ function hero(ctx) {
 <h1 class="hero__title" id="hero-title"><span>${esc(h.line1)}</span> <span>${esc(h.line2)}</span> <span>${esc(h.line3)}</span></h1>
 <p class="hero__sub">${esc(h.sub)}</p>
 <div class="hero__ctas" data-hero-cta>
-<a class="btn" ${ctaAttrs(ctx)}>${esc(h.ctaPrimary)}</a>
+<a class="btn" ${ctaAttrs(ctx, 'hero')}>${esc(h.ctaPrimary)}</a>
 </div>
 <p class="hero__note">${esc(h.note)}</p>
 </div>
@@ -314,7 +315,7 @@ function how(ctx) {
 ${items}
 </ol>
 </div>
-<p class="section-cta"><a class="btn" ${ctaAttrs(ctx)}>${esc(h.cta)}</a></p>
+<p class="section-cta"><a class="btn" ${ctaAttrs(ctx, 'how')}>${esc(h.cta)}</a></p>
 </section>`;
 }
 
@@ -329,7 +330,7 @@ function network(ctx) {
 <p class="lede">${esc(n.body)}</p>
 <div class="partner">
 <p>${esc(n.partner.text)}</p>
-<a class="btn btn--line" ${ctaAttrs(ctx, n.partner.whatsappText)}>${esc(n.partner.cta)}</a>
+<a class="btn btn--line" ${ctaAttrs(ctx, 'partner', n.partner.whatsappText)}>${esc(n.partner.cta)}</a>
 </div>
 </div>
 <ul class="ticks">
@@ -347,7 +348,7 @@ function contact(ctx) {
 <p class="eyebrow">${esc(c.eyebrow)}</p>
 <h2 class="contact-title" id="contact-title">${esc(c.title)}</h2>
 <p class="lede">${esc(c.body)}</p>
-<p><a class="btn" ${ctaAttrs(ctx)}>${esc(c.cta)}</a></p>
+<p><a class="btn" ${ctaAttrs(ctx, 'contact')}>${esc(c.cta)}</a></p>
 <p class="note">${esc(c.note)}</p>
 </div>
 ${seatMark('mark--large')}
@@ -370,7 +371,7 @@ function footer(ctx) {
 <p>${esc(f.about)}</p>
 </div>
 <nav aria-label="${esc(f.sections)}"><h2 class="footer-title">${esc(f.sections)}</h2><ul>${sections}</ul></nav>
-<div><h2 class="footer-title">${esc(f.contact)}</h2><ul><li><a ${ctaAttrs(ctx)}>${esc(f.contactLink)}</a></li></ul></div>
+<div><h2 class="footer-title">${esc(f.contact)}</h2><ul><li><a ${ctaAttrs(ctx, 'footer')}>${esc(f.contactLink)}</a></li></ul></div>
 <nav aria-label="${esc(f.language)}"><h2 class="footer-title">${esc(f.language)}</h2><ul>${langs}</ul></nav>
 </div>
 <div class="footer-rule">

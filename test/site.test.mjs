@@ -233,6 +233,13 @@ test('a logo set is wider than its strip and language links are 44px wide', () =
   assert.match(css, /\.lang a\{[^}]*min-width:44px;min-height:44px/);
 });
 
+test('every WhatsApp link carries a unique, stable name for measuring clicks', () => {
+  for (const file of Object.values(PAGES)) {
+    const links = read(file).match(/<a [^>]*wa\.me[^>]*>/g);
+    assert.deepEqual(links.map((a) => a.match(/data-cta="([^"]+)"/)?.[1]).sort(), ['contact', 'footer', 'header', 'hero', 'how', 'menu', 'partner'], file);
+  }
+});
+
 test('stripJs drops comments and indentation but keeps code lines whole', () => {
   assert.equal(stripJs("// note\n  var a = 'https://x.y'; // kept\n\n  /** doc */\n  b();\n"), "var a = 'https://x.y'; // kept\nb();\n");
 });
