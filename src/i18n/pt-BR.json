@@ -60,17 +60,17 @@
   },
   "gaps": {
     "eyebrow": "O diagnóstico",
-    "title": "Cinco lacunas anteriores à IA, e que agora custam mais.",
-    "body": "Nenhuma destas foi causada pela IA. Todas eram reais antes, absorvidas por uma ampla base humana que compensava a fricção. Remova essa base e cada uma vira restrição dura.",
+    "title": "Cinco lacunas que já existiam antes da IA e agora custam mais.",
+    "body": "Nenhuma destas foi causada pela IA. Todas já existiam, absorvidas por uma ampla base humana que compensava a fricção. Sem essa base, cada uma vira uma restrição real.",
     "items": [
       {
         "label": "Gestão do conhecimento",
-        "text": "Processos, decisões e os dados por trás delas vivem na cabeça das pessoas, não no papel.",
-        "outcome": "Conhecimento da empresa no papel, onde pessoas e agentes conseguem usá-lo."
+        "text": "Processos, decisões e os dados por trás delas vivem na cabeça das pessoas, em vez de estarem explícitos em um sistema de informação digital.",
+        "outcome": "Conhecimento da empresa registrado em um sistema digital, onde pessoas e agentes conseguem usá-lo."
       },
       {
-        "label": "Business intelligence",
-        "text": "Fatores de sucesso, metas e a infraestrutura que leva os dados aos painéis são parciais e inconsistentes.",
+        "label": "Inteligência de negócios (BI)",
+        "text": "Fatores de sucesso, metas, infraestrutura de dados e painéis são parciais e inconsistentes.",
         "outcome": "Um único conjunto de medidas, cada uma ligada a uma decisão."
       },
       {
@@ -80,12 +80,12 @@
       },
       {
         "label": "Responsabilização",
-        "text": "Autoridade e propriedade são difusas; a prestação de contas é cultural, não estrutural.",
+        "text": "Autoridade e senso de dono são difusos; a responsabilização é cultural, não estrutural.",
         "outcome": "Um dono com nome para cada medida e cada decisão."
       },
       {
         "label": "Recursos humanos",
-        "text": "O motor de carreira, cultura e treinamento foi ajustado para suprir produtores para o mundo antigo.",
+        "text": "Carreiras, cultura e treinamento foram desenhados para formar profissionais de execução para o mundo de antes da IA.",
         "outcome": "Pessoas treinadas para ler medidas e responder por decisões."
       }
     ],
@@ -225,7 +225,7 @@
       },
       {
         "title": "Fundações de dados",
-        "text": "Leva business intelligence e gestão do conhecimento ao ponto em que pessoas e agentes podem confiar neles."
+        "text": "Leva inteligência de negócios (BI) e gestão do conhecimento ao ponto em que pessoas e agentes podem confiar neles."
       },
       {
         "title": "Agentes e otimização de processos",
