@@ -65,8 +65,8 @@
     "items": [
       {
         "label": "Knowledge management",
-        "text": "Processes, decisions and the data behind them live in people's heads, not on paper.",
-        "outcome": "Company knowledge written down, where people and agents can use it."
+        "text": "Processes, decisions and the data behind them live in people's heads instead of being explicit in a digital information system.",
+        "outcome": "Company knowledge recorded in a digital system, where people and agents can use it."
       },
       {
         "label": "Business intelligence",
