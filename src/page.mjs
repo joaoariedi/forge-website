@@ -36,19 +36,36 @@ export function bootScript(ctx) {
     + "k=p||n;if(t[k])location.replace(t[k]+location.search+location.hash)}catch(e){}})(document);";
 }
 
-/** schema.org graph: who publishes the site, the site itself, and this language's page. */
+/** The company, identical on every page: one @id must not carry a different description per language. */
+function organizationNode(ctx, home) {
+  const { languages, locales, siteUrl, config } = ctx;
+  return { '@type': 'Organization', '@id': home + '#organization', name: config.siteName, url: home,
+    description: locales[languages[0].code].meta.description,
+    logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/apple-touch-icon.png`, width: 180, height: 180 },
+    knowsAbout: config.knowsAbout,
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: home + '#contact', availableLanguage: languages.map((l) => l.code) } };
+}
+
+/** The offer, described with the page's own visible words, so it gets one node per language. */
+function serviceNode(ctx, home, pageUrl) {
+  const { t } = ctx;
+  return { '@type': 'Service', '@id': pageUrl + '#service', name: t.hero.eyebrow, serviceType: 'Virtual Chief AI Officer', description: t.hero.note,
+    url: pageUrl, provider: { '@id': home + '#organization' }, audience: { '@type': 'BusinessAudience', audienceType: t.meta.audience } };
+}
+
+/** schema.org graph: who publishes the site, the site itself, this language's page and the offer. */
 function structuredData(ctx, image) {
   const { t, lang, languages, siteUrl, config } = ctx;
   const home = siteUrl + '/';
   const pageUrl = absoluteUrl(ctx, lang);
   const graph = [
-    { '@type': 'Organization', '@id': home + '#organization', name: config.siteName, url: home, description: t.meta.description,
-      logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/apple-touch-icon.png`, width: 180, height: 180 } },
+    organizationNode(ctx, home),
     { '@type': 'WebSite', '@id': home + '#website', name: config.siteName, url: home, inLanguage: languages.map((l) => l.code),
       publisher: { '@id': home + '#organization' } },
     { '@type': 'WebPage', '@id': pageUrl + '#webpage', url: pageUrl, name: t.meta.title, description: t.meta.description, inLanguage: lang.code,
-      isPartOf: { '@id': home + '#website' }, about: { '@id': home + '#organization' },
+      isPartOf: { '@id': home + '#website' }, about: { '@id': home + '#organization' }, mainEntity: { '@id': pageUrl + '#service' },
       primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 } },
+    serviceNode(ctx, home, pageUrl),
   ];
   // "<" is escaped so no string can close the script element early.
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
@@ -106,9 +123,9 @@ ${seoTags(ctx)}
 </head>`;
 }
 
-/** Every call to action opens a WhatsApp chat with a message in the page's language. */
-export function ctaAttrs(ctx) {
-  const url = `https://wa.me/${ctx.config.whatsapp}?text=${encodeURIComponent(ctx.t.contact.whatsappText)}`;
+/** Every call to action opens a WhatsApp chat; `message` tells client and partner leads apart. */
+export function ctaAttrs(ctx, message = ctx.t.contact.whatsappText) {
+  const url = `https://wa.me/${ctx.config.whatsapp}?text=${encodeURIComponent(message)}`;
   return `href="${esc(url)}" target="_blank" rel="noopener"`;
 }
 
@@ -149,9 +166,10 @@ function hero(ctx) {
 <p class="eyebrow">${esc(h.eyebrow)}</p>
 <h1 class="hero__title" id="hero-title"><span>${esc(h.line1)}</span> <span>${esc(h.line2)}</span> <span>${esc(h.line3)}</span></h1>
 <p class="hero__sub">${esc(h.sub)}</p>
-<div class="hero__ctas">
+<div class="hero__ctas" data-hero-cta>
 <a class="btn" ${ctaAttrs(ctx)}>${esc(h.ctaPrimary)}</a>
 </div>
+<p class="hero__note">${esc(h.note)}</p>
 </div>
 ${tablePlan(esc(h.tableAlt))}
 </div>
@@ -201,19 +219,21 @@ ${cards}
 function logoSet(ctx, entities, labelId, hidden) {
   const items = entities.map((e) => {
     const alt = hidden ? '' : esc(e.name);
-    return `<li><img src="${ctx.root}assets/logos/${e.logo}" alt="${alt}" width="${e.w}" height="${e.h}" fetchpriority="low" decoding="async"></li>`;
+    // An emblem that does not spell its name legibly at this size gets it in text; the alt already says it to screen readers.
+    const name = e.wordmark ? `<span class="marquee__name" aria-hidden="true">${esc(e.wordmark)}</span>` : '';
+    // Lazy, then site.js switches the strip to eager as it approaches: natively lazy logos slide into view blank.
+    return `<li><img src="${ctx.root}assets/logos/${e.logo}" alt="${alt}" width="${e.w}" height="${e.h}" loading="lazy" decoding="async">${name}</li>`;
   }).join('');
   const attrs = hidden ? ' aria-hidden="true"' : ` aria-labelledby="${labelId}"`;
   return `<ul class="marquee__set"${attrs}>${items}</ul>`;
 }
 
-/** One marquee row: the first set is the accessible list; three hidden copies make the loop seamless at -50%. */
+/** One marquee row: the accessible list plus one hidden copy. The CSS keeps a set wider than the strip, so the loop is seamless at -50%. */
 function wallRow(ctx, { id, label, entities, reverse, duration }) {
-  const copies = [1, 2, 3].map(() => logoSet(ctx, entities, id, true)).join('');
   return `<div class="wall__row">
 <h3 class="wall__label" id="${id}">${esc(label)}</h3>
 <div class="marquee${reverse ? ' marquee--rev' : ''}" style="--dur:${duration}s" data-marquee>
-<div class="marquee__track">${logoSet(ctx, entities, id, false)}${copies}</div>
+<div class="marquee__track">${logoSet(ctx, entities, id, false)}${logoSet(ctx, entities, id, true)}</div>
 </div>
 </div>`;
 }
@@ -229,7 +249,6 @@ function group(ctx) {
 </div>
 <div class="wall">
 ${wallRow(ctx, { id: 'wall-schools', label: g.schools, entities: ctx.config.schools, reverse: false, duration: 48 })}
-<div class="wall__x" aria-hidden="true">×</div>
 ${wallRow(ctx, { id: 'wall-companies', label: g.companies, entities: ctx.config.companies, reverse: true, duration: 60 })}
 </div>
 <p class="note wall__note">${esc(g.note)}</p>
@@ -295,6 +314,7 @@ function how(ctx) {
 ${items}
 </ol>
 </div>
+<p class="section-cta"><a class="btn" ${ctaAttrs(ctx)}>${esc(h.cta)}</a></p>
 </section>`;
 }
 
@@ -307,6 +327,10 @@ function network(ctx) {
 <p class="eyebrow">${esc(n.eyebrow)}</p>
 <h2 id="network-title">${esc(n.title)}</h2>
 <p class="lede">${esc(n.body)}</p>
+<div class="partner">
+<p>${esc(n.partner.text)}</p>
+<a class="btn btn--line" ${ctaAttrs(ctx, n.partner.whatsappText)}>${esc(n.partner.cta)}</a>
+</div>
 </div>
 <ul class="ticks">
 ${items}
@@ -324,6 +348,7 @@ function contact(ctx) {
 <h2 class="contact-title" id="contact-title">${esc(c.title)}</h2>
 <p class="lede">${esc(c.body)}</p>
 <p><a class="btn" ${ctaAttrs(ctx)}>${esc(c.cta)}</a></p>
+<p class="note">${esc(c.note)}</p>
 </div>
 ${seatMark('mark--large')}
 </div>

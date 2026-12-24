@@ -2,7 +2,8 @@
   "meta": {
     "ogLocale": "en_US",
     "title": "Forge Innovation · Virtual Chief AI Officer (vCAIO)",
-    "description": "A virtual Chief AI Officer (vCAIO) for your company, backed by a council of senior specialists. C-level AI direction without a full-time hire.",
+    "description": "A virtual Chief AI Officer (vCAIO), backed by a council of specialists, to make your company AI-native before competitors do. No full-time hire.",
+    "audience": "Established companies adopting AI",
     "ogImage": "og-en.png",
     "ogImageAlt": "Forge Innovation. A Chief AI Officer for your company, backed by a council."
   },
@@ -20,15 +21,16 @@
     "problems": "Five gaps",
     "method": "Method",
     "how": "How we work",
-    "cta": "Talk to the council"
+    "cta": "Talk to us"
   },
   "hero": {
-    "eyebrow": "Virtual Chief AI Officer",
+    "eyebrow": "Virtual Chief AI Officer (vCAIO)",
     "line1": "A Chief AI Officer",
     "line2": "for your company,",
     "line3": "backed by a council.",
-    "sub": "Forge Innovation is your innovation department, outside your company. A virtual Chief AI Officer (vCAIO) joins your leadership table and owns the innovation and AI agenda, backed by a council of specialists in AI, data, security, governance and research. You get C-level direction to innovate and become AI-native without a full-time hire.",
-    "ctaPrimary": "Talk to the council",
+    "sub": "For companies built before AI, now facing rivals built on it. Forge is your innovation department, outside your company: senior AI leadership without a full-time hire.",
+    "ctaPrimary": "See if a vCAIO fits your company",
+    "note": "A virtual Chief AI Officer is a senior executive who works part-time with your leadership, the way a virtual CISO does for security.",
     "tableAlt": "A leadership table seen from above: CEO, CFO, COO, CHRO, CIO, CISO and CMO, with the vCAIO taking the seat that was empty."
   },
   "signal": {
@@ -39,7 +41,7 @@
   "group": {
     "eyebrow": "The council",
     "title": "One executive at your table, a council behind them.",
-    "body": "Your vCAIO never decides alone. We assemble the council around what your company needs. It pairs academic research with operating experience across industries, so a hard question gets an answer from every discipline it touches.",
+    "body": "Your vCAIO never decides alone. We assemble the council around what your company needs, with specialists in AI, data, security, governance and research. They pair academic research with operating experience, so a hard question gets an answer from every discipline it touches.",
     "schools": "Formed at",
     "companies": "Problems solved at",
     "note": "Names show where members of the group studied, researched or worked. They do not imply endorsement by these institutions."
@@ -129,7 +131,8 @@
         "title": "Measurement",
         "text": "We measure the result against what was designed."
       }
-    ]
+    ],
+    "cta": "See if a vCAIO fits your company"
   },
   "network": {
     "eyebrow": "Who delivers",
@@ -148,14 +151,20 @@
         "title": "Measured against the design",
         "text": "The council that designed the solution measures the result."
       }
-    ]
+    ],
+    "partner": {
+      "text": "Does your company deliver AI, data, automation or security projects? Talk to us about joining the network.",
+      "cta": "Become an accredited partner",
+      "whatsappText": "Hi, my company would like to join Forge's accredited partner network."
+    }
   },
   "contact": {
     "eyebrow": "Start here",
     "title": "Give AI a seat at your table.",
     "body": "Tell us where your company stands and what worries you about the next two years. If a vCAIO is the right answer, we will propose a mapping as the first step. If it is not, we will say so.",
     "whatsappText": "Hi, I would like to talk about a vCAIO for my company.",
-    "cta": "Contact the team"
+    "cta": "See if a vCAIO fits your company",
+    "note": "Opens a WhatsApp chat with our team."
   },
   "footer": {
     "tagline": "Virtual Chief AI Officer, backed by a council",

@@ -37,19 +37,47 @@
     });
   }
 
+  // On phones the header offers the call to action once the hero's own button has scrolled out of sight (see styles.css).
+  function initHeaderCta() {
+    var header = document.querySelector('[data-header]');
+    var cta = document.querySelector('[data-hero-cta]');
+    if (!header || !cta || !('IntersectionObserver' in window)) return;
+    // The margin reaches far below the screen, so only leaving through the top counts. Without it, a jump from
+    // "below the screen" to "above it" (short phones, reduced motion) never crosses the edge and fires nothing.
+    new IntersectionObserver(function (entries) {
+      header.classList.toggle('is-past-hero', !entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '0px 0px 100000px 0px' }).observe(cta);
+  }
+
+  // Fetch a strip's logos while it is still two screens away: they are lazy, and lazy images inside a moving
+  // strip only start loading as they slide into view, which showed them blank for a moment.
+  function initLogoLoading(strips) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        e.target.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
+      });
+    }, { rootMargin: '200% 0px' });
+    strips.forEach(function (el) { io.observe(el); });
+  }
+
   // Pause each logo strip while it is off screen, so nothing animates out of sight.
   function initMarquees() {
     if (!('IntersectionObserver' in window)) return;
+    var strips = document.querySelectorAll('[data-marquee]');
+    initLogoLoading(strips);
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
     });
-    document.querySelectorAll('[data-marquee]').forEach(function (el) { io.observe(el); });
+    strips.forEach(function (el) { io.observe(el); });
   }
 
   var signal = null;
   var onMotionChange = function () { if (signal) signal.update(); };
   initMenu();
   initLanguage();
+  initHeaderCta();
   initMarquees();
   signal = window.ForgeSignal ? window.ForgeSignal(document.querySelector('[data-signal]'), {
     paused: function () { return reducedMotion.matches; }

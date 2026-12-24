@@ -31,7 +31,8 @@
       "name": "ITA",
       "logo": "ita.webp",
       "w": 107,
-      "h": 40
+      "h": 40,
+      "wordmark": "ITA"
     },
     {
       "name": "USP",
@@ -90,5 +91,14 @@
       "h": 35
     }
   ],
-  "whatsapp": "5514991070636"
+  "whatsapp": "5514991070636",
+  "knowsAbout": [
+    "Virtual Chief AI Officer",
+    "AI strategy",
+    "AI governance",
+    "Data strategy",
+    "Business intelligence",
+    "Knowledge management",
+    "Process automation"
+  ]
 }

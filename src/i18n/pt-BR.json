@@ -2,9 +2,10 @@
   "meta": {
     "ogLocale": "pt_BR",
     "title": "Forge Innovation · Chief AI Officer virtual (vCAIO)",
-    "description": "Um Chief AI Officer virtual (vCAIO) para a sua empresa, com um conselho de especialistas seniores. Direção executiva de IA sem contratação em tempo integral.",
+    "description": "Chief AI Officer virtual (vCAIO) com um conselho de especialistas: sua empresa nativa em IA antes dos concorrentes, sem contratação em tempo integral.",
+    "audience": "Empresas estabelecidas que estão adotando IA",
     "ogImage": "og-pt.png",
-    "ogImageAlt": "Forge Innovation. Um Chief AI Officer para a sua empresa, com um conselho."
+    "ogImageAlt": "Forge Innovation. Um Chief AI Officer com um conselho de especialistas."
   },
   "ui": {
     "skip": "Pular para o conteúdo",
@@ -16,19 +17,20 @@
   },
   "nav": {
     "role": "O papel",
-    "group": "O conselho",
+    "group": "Especialistas",
     "problems": "Cinco lacunas",
     "method": "Método",
     "how": "Como trabalhamos",
-    "cta": "Fale com o conselho"
+    "cta": "Fale conosco"
   },
   "hero": {
-    "eyebrow": "Chief AI Officer virtual",
+    "eyebrow": "Chief AI Officer virtual (vCAIO)",
     "line1": "Um Chief AI Officer",
-    "line2": "para sua empresa,",
-    "line3": "com um conselho.",
-    "sub": "A Forge Innovation é o seu departamento de inovação, fora da sua empresa. Um Chief AI Officer virtual (vCAIO) entra na mesa da sua liderança e responde pela agenda de inovação e IA, apoiado por um conselho de especialistas em IA, dados, segurança, governança e pesquisa. Sua empresa ganha direção executiva para inovar e se tornar nativa em IA, sem uma contratação em tempo integral.",
-    "ctaPrimary": "Fale com o conselho",
+    "line2": "com um conselho",
+    "line3": "de especialistas.",
+    "sub": "Para empresas que nasceram antes da IA e agora enfrentam concorrentes que nasceram com ela. A Forge é o seu departamento de inovação, fora da sua empresa: liderança sênior em IA, sem contratação em tempo integral.",
+    "ctaPrimary": "Veja se um vCAIO serve para você",
+    "note": "Um Chief AI Officer virtual é um executivo sênior que trabalha em tempo parcial com a sua liderança, como um CISO virtual faz na segurança.",
     "tableAlt": "Uma mesa de liderança vista de cima: CEO, CFO, COO, CHRO, CIO, CISO e CMO, com o vCAIO ocupando a cadeira que estava vazia."
   },
   "signal": {
@@ -37,9 +39,9 @@
     "opportunities": "Oportunidades"
   },
   "group": {
-    "eyebrow": "O conselho",
-    "title": "Um executivo na sua mesa, um conselho por trás.",
-    "body": "O seu vCAIO nunca decide sozinho. Montamos o conselho de acordo com o que a sua empresa precisa. Ele une pesquisa acadêmica e experiência operacional em diversos setores, para que uma pergunta difícil receba a resposta de todas as disciplinas que ela envolve.",
+    "eyebrow": "O conselho de especialistas",
+    "title": "Um executivo na sua mesa, um conselho de especialistas por trás.",
+    "body": "O seu vCAIO nunca decide sozinho. Montamos esse grupo de acordo com o que a sua empresa precisa, com especialistas em IA, dados, segurança, governança e pesquisa. Eles unem pesquisa acadêmica e experiência operacional, para que uma pergunta difícil receba a resposta de todas as disciplinas que ela envolve.",
     "schools": "Formados em",
     "companies": "Problemas resolvidos em",
     "note": "Os nomes indicam onde membros do grupo estudaram, pesquisaram ou trabalharam. Não implicam endosso dessas instituições."
@@ -56,7 +58,7 @@
       },
       {
         "label": "Business intelligence",
-        "text": "Fatores de sucesso, metas e a infraestrutura de dados a dashboards são parciais e inconsistentes.",
+        "text": "Fatores de sucesso, metas e a infraestrutura que leva os dados aos painéis são parciais e inconsistentes.",
         "outcome": "Um único conjunto de medidas, cada uma ligada a uma decisão."
       },
       {
@@ -114,8 +116,8 @@
         "text": "Mapeamos a necessidade e delimitamos o problema com quem convive com ele."
       },
       {
-        "title": "Assessment",
-        "text": "O conselho completo examina o problema e entrega um diagnóstico."
+        "title": "Diagnóstico",
+        "text": "Todo o conselho de especialistas examina o problema e entrega um parecer."
       },
       {
         "title": "Desenho e orçamento",
@@ -129,7 +131,8 @@
         "title": "Medição",
         "text": "Medimos o resultado em relação ao que foi desenhado."
       }
-    ]
+    ],
+    "cta": "Veja se um vCAIO serve para você"
   },
   "network": {
     "eyebrow": "Quem entrega",
@@ -146,19 +149,25 @@
       },
       {
         "title": "Medido em relação ao desenho",
-        "text": "O conselho que desenhou a solução mede o resultado."
+        "text": "Os especialistas que desenharam a solução medem o resultado."
       }
-    ]
+    ],
+    "partner": {
+      "text": "A sua empresa entrega projetos de IA, dados, automação ou segurança? Fale conosco sobre fazer parte da rede.",
+      "cta": "Seja um parceiro credenciado",
+      "whatsappText": "Olá, a minha empresa gostaria de fazer parte da rede credenciada de parceiros da Forge."
+    }
   },
   "contact": {
     "eyebrow": "Comece aqui",
     "title": "Dê à IA uma cadeira na sua mesa.",
     "body": "Conte em que ponto a sua empresa está e o que preocupa você nos próximos dois anos. Se um vCAIO for a resposta certa, vamos propor um mapeamento como primeiro passo. Se não for, diremos.",
     "whatsappText": "Olá, gostaria de conversar sobre um vCAIO para a minha empresa.",
-    "cta": "Fale com a equipe"
+    "cta": "Veja se um vCAIO serve para você",
+    "note": "Abre uma conversa no WhatsApp com a nossa equipe."
   },
   "footer": {
-    "tagline": "Chief AI Officer virtual, com um conselho por trás",
+    "tagline": "Chief AI Officer virtual, com um conselho de especialistas por trás",
     "about": "A Forge Innovation oferece liderança executiva em IA e inovação como serviço, junto com um conselho de especialistas seniores e uma rede credenciada de parceiros.",
     "sections": "Seções",
     "contact": "Contato",
@@ -199,7 +208,7 @@
     "body": "As empresas de segurança tornaram esse modelo conhecido com o CISO virtual: liderança executiva como serviço. Nós o trazemos para inovação e IA, em um ritmo regular: o seu vCAIO se reúne com a liderança toda semana nas empresas maiores e a cada quinze dias nas menores.",
     "items": [
       {
-        "title": "Estratégia e roadmap de IA",
+        "title": "Estratégia e plano de IA",
         "text": "Decide onde a IA dá retorno primeiro e transforma isso em um plano com datas, aprovado pela sua liderança."
       },
       {
