@@ -165,6 +165,14 @@ test('the logo carousel has no frame around the logos', () => {
   for (const selector of ['.marquee', '.marquee__set li']) assert.ok(!rule(selector).includes('border'), selector);
 });
 
+test('carousel logos load up front, so none slides into view blank', () => {
+  for (const page of Object.values(PAGES)) {
+    const logos = read(page).match(/<img [^>]*assets\/logos\/[^>]*>/g) ?? [];
+    assert.ok(logos.length > 0, `${page}: no carousel logos found`);
+    for (const img of logos) assert.ok(!img.includes('loading="lazy"'), `${page}: ${img}`);
+  }
+});
+
 // ---- the signal figure's colours (signal.js runs in a sandbox with fake canvas and window) ----
 
 class FakeContext2D {
