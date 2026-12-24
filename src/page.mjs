@@ -201,7 +201,7 @@ ${cards}
 function logoSet(ctx, entities, labelId, hidden) {
   const items = entities.map((e) => {
     const alt = hidden ? '' : esc(e.name);
-    return `<li><img src="${ctx.root}assets/logos/${e.logo}" alt="${alt}" width="${e.w}" height="${e.h}" loading="lazy" decoding="async"></li>`;
+    return `<li><img src="${ctx.root}assets/logos/${e.logo}" alt="${alt}" width="${e.w}" height="${e.h}" fetchpriority="low" decoding="async"></li>`;
   }).join('');
   const attrs = hidden ? ' aria-hidden="true"' : ` aria-labelledby="${labelId}"`;
   return `<ul class="marquee__set"${attrs}>${items}</ul>`;
