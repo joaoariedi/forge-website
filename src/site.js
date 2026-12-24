@@ -42,10 +42,11 @@
     var header = document.querySelector('[data-header]');
     var cta = document.querySelector('[data-hero-cta]');
     if (!header || !cta || !('IntersectionObserver' in window)) return;
+    // The margin reaches far below the screen, so only leaving through the top counts. Without it, a jump from
+    // "below the screen" to "above it" (short phones, reduced motion) never crosses the edge and fires nothing.
     new IntersectionObserver(function (entries) {
-      var e = entries[entries.length - 1];
-      header.classList.toggle('is-past-hero', !e.isIntersecting && e.boundingClientRect.top < 0);
-    }).observe(cta);
+      header.classList.toggle('is-past-hero', !entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '0px 0px 100000px 0px' }).observe(cta);
   }
 
   // Fetch a strip's logos while it is still two screens away: they are lazy, and lazy images inside a moving

@@ -44,9 +44,9 @@ export function minifyCss(css) {
     .replace(/:\s+/g, ':').replace(/;}/g, '}').trim();
 }
 
-/** Drops whole-line comments, indentation and blank lines. Code lines stay as written, so no string can be damaged. */
+/** Drops whole-line comments, indentation and blank lines. For this project's own scripts, which use no template literals. */
 export function stripJs(js) {
-  return js.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('//') && !/^\/\*.*\*\/$/.test(line)).join('\n') + '\n';
+  return js.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('//') && !/^\/\*(?:(?!\*\/).)*\*\/$/.test(line)).join('\n') + '\n';
 }
 
 /** Relative prefix from a language folder back to the site root: "" for the root page, "../" for "pt". */

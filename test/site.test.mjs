@@ -205,12 +205,32 @@ test('partner leads arrive with their own message', () => {
   }
 });
 
-test('Portuguese copy never offers a bare "conselho" where it could mean the board', () => {
-  const { nav, hero, group, contact, meta } = readJson('src/i18n/pt-BR.json');
-  const headline = [hero.line1, hero.line2, hero.line3].join(' ');
-  for (const text of [headline, nav.cta, nav.group, hero.ctaPrimary, contact.cta, group.eyebrow, group.title, meta.description, meta.ogImageAlt]) {
-    assert.doesNotMatch(text, /conselho(?! de especialistas)/i, text);
+test('Portuguese copy always says which "conselho" it means', () => {
+  const texts = (v) => (typeof v === 'string' ? [v] : Object.values(v).flatMap(texts));
+  const { hero, ...rest } = readJson('src/i18n/pt-BR.json');
+  const { line1, line2, line3, ...heroRest } = hero;
+  for (const text of [`${line1} ${line2} ${line3}`, ...texts(heroRest), ...texts(rest)]) assert.doesNotMatch(text, /conselho(?! de (especialistas|administração))/i, text);
+});
+
+test('the shipped script parses', () => {
+  assert.doesNotThrow(() => new vm.Script(read('assets/site.js')));
+});
+
+test('the call to action is repeated mid-page and handed to the phone header', () => {
+  const css = read(PAGES.en);
+  assert.match(css, /\.is-past-hero:not\(\.is-open\) \.header-cta\{display:inline-flex\}/);
+  assert.match(read('assets/site.js'), /classList\.toggle\('is-past-hero'/);
+  for (const file of Object.values(PAGES)) {
+    const html = read(file);
+    assert.ok(html.includes('data-hero-cta'), file);
+    assert.match(html.slice(html.indexOf('id="how"'), html.indexOf('id="network"')), /class="section-cta"><a class="btn"/, file);
   }
+});
+
+test('a logo set is wider than its strip and language links are 44px wide', () => {
+  const css = read(PAGES.en);
+  assert.match(css, /\.marquee__set\{[^}]*min-width:100vw;min-width:calc\(100cqw \+ 160px\)/);
+  assert.match(css, /\.lang a\{[^}]*min-width:44px;min-height:44px/);
 });
 
 test('stripJs drops comments and indentation but keeps code lines whole', () => {

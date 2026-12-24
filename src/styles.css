@@ -48,10 +48,10 @@ p{text-wrap:pretty}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:6px 26px;background:var(--gold);color:var(--ink);font:700 17px/1.2 var(--sans);text-align:center;text-wrap:balance;transition:background-color .15s}
-.btn:hover{background:var(--paper);text-decoration:none}
+.btn:hover{background:var(--text);color:var(--bg);text-decoration:none}
 .btn--sm{min-height:44px;padding:0 18px;font-size:16px}
 .btn--line{min-height:48px;padding:4px 22px;border:2px solid var(--rule);background:transparent;color:var(--text);font-size:16px}
-.btn--line:hover{background:var(--block)}
+.btn--line:hover{background:var(--block);color:var(--text)}
 
 /* the mark */
 .mark__table{fill:var(--text)}
@@ -77,14 +77,16 @@ p{text-wrap:pretty}
 .menu-toggle .i-close,.menu-toggle[aria-expanded="true"] .i-open{display:none}
 .menu-toggle[aria-expanded="true"] .i-close{display:block}
 .no-js .menu-toggle{display:none}
+/* Without the script the menu is always open, too tall to stay pinned on a small screen. */
+@media (max-width:1119px){.no-js .site-header{position:static}}
 .site-nav{flex-basis:100%;display:flex;flex-direction:column;padding:4px 0 16px;font-size:18px;font-weight:500}
 .site-nav a{display:flex;align-items:center;min-height:52px;border-top:1px solid var(--line)}
 .site-nav .nav-cta{margin-top:12px;border:0}
 .js .site-nav{display:none}
 .js .site-header.is-open .site-nav{display:flex}
-/* Fold-style 280px screens: the mark alone keeps the header on one row. The link keeps its accessible name. */
-@media (max-width:299px){.wordmark{display:none}.brand{min-width:44px}}
-@media (min-width:300px) and (max-width:339px){.wordmark{font-size:14px}}
+/* Fold-style screens, 280 to 310px: the mark alone keeps the header on one row. The link keeps its accessible name. */
+@media (max-width:310px){.wordmark{display:none}.brand{min-width:44px}}
+@media (min-width:311px) and (max-width:339px){.wordmark{font-size:14px}}
 /* Phones: once the hero's button has scrolled away, a compact one takes the flags' place. Opening the menu brings them back. */
 @media (max-width:639px){
   .is-past-hero:not(.is-open) .lang{display:none}
