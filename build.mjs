@@ -15,8 +15,6 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
 // OUT_DIR lets the tests build somewhere else, so running them never leaves test URLs in dist/.
 const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, 'dist');
-// Concatenated in this order into one deferred script: signal.js registers itself for site.js.
-const JS_PARTS = ['signal.js', 'site.js'];
 
 /** Lists every leaf key path in a locale object, e.g. flattenKeys({a: {b: 1}}) gives ["a.b"]. */
 export function flattenKeys(value, prefix = '') {
@@ -68,7 +66,7 @@ async function loadInputs() {
   for (const lang of config.languages) locales[lang.code] = await readJson(path.join(SRC, 'i18n', lang.file));
   checkParity(locales);
   const css = minifyCss(await readFile(path.join(SRC, 'styles.css'), 'utf8'));
-  const js = stripJs((await Promise.all(JS_PARTS.map((f) => readFile(path.join(SRC, f), 'utf8')))).join('\n'));
+  const js = stripJs(await readFile(path.join(SRC, 'site.js'), 'utf8'));
   return { config, locales, css, js };
 }
 
