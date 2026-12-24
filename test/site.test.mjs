@@ -164,7 +164,7 @@ test('the build serves only the default site', () => {
 test('the hero keeps a single primary call to action', () => {
   for (const file of Object.values(PAGES)) {
     const html = read(file);
-    const hero = html.slice(html.indexOf('class="wrap hero"'), html.indexOf('<figure class="signal'));
+    const hero = html.slice(html.indexOf('class="wrap hero"'), html.indexOf('class="plate offer"'));
     assert.equal((hero.match(/<a /g) || []).length, 1, file);
     assert.ok(hero.includes('class="btn"'), file);
     assert.ok(!hero.includes('link-arrow'), file);
@@ -244,47 +244,16 @@ test('stripJs drops comments and indentation but keeps code lines whole', () => 
   assert.equal(stripJs("// note\n  var a = 'https://x.y'; // kept\n\n  /** doc */\n  b();\n"), "var a = 'https://x.y'; // kept\nb();\n");
 });
 
-// ---- the signal figure's colours (signal.js runs in a sandbox with fake canvas and window) ----
-
-class FakeContext2D {
-  constructor() { this.fills = []; this.fillStyle = ''; }
-  setTransform() {}
-  clearRect() {}
-  fillRect() { this.fills.push(this.fillStyle); }
-}
-
-class FakeCanvas {
-  constructor(stopsAttribute) { this.clientWidth = 600; this.clientHeight = 100; this.context = new FakeContext2D(); this.stopsAttribute = stopsAttribute; }
-  getContext() { return this.context; }
-  getAttribute(name) { return name === 'data-signal-stops' ? this.stopsAttribute ?? null : null; }
-}
-
-/** Draws the figure's still frame (motion paused) and returns each particle's fill colour, in particle order. */
-function drawStillFrame(stopsAttribute) {
-  const frames = [];
-  const window = { devicePixelRatio: 1, addEventListener() {} };
-  vm.runInNewContext(readFileSync(path.join(ROOT, 'src', 'signal.js'), 'utf8'), { window, requestAnimationFrame: (fn) => frames.push(fn) });
-  const canvas = new FakeCanvas(stopsAttribute);
-  window.ForgeSignal(canvas, { paused: () => true });
-  frames.shift()(0);
-  return canvas.context.fills;
-}
-
-/** The particles' starting positions, from the same seeded generator signal.js uses (five draws per particle, x first). */
-function particleStarts(count) {
-  let seed = 7;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  return Array.from({ length: count }, () => { const x = rnd(); for (let i = 0; i < 4; i++) rnd(); return x; });
-}
-
-test('the figure keeps the dark design\'s colours when a page sets none', () => {
-  const smoothstep = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-  // The formula signal.js used before its colours became configurable.
-  const original = (x) => { const k = smoothstep(0.45, 0.9, x); return `rgba(${Math.round(120 + 127 * k)},${Math.round(128 + 36 * k)},${Math.round(137 - 98 * k)},${(0.45 + 0.5 * k).toFixed(2)})`; };
-  const fills = drawStillFrame();
-  assert.equal(fills.length, 150);
-  assert.deepEqual(fills, particleStarts(150).map(original));
-  assert.deepEqual(drawStillFrame('not json'), fills, 'an unreadable attribute falls back to the defaults');
+test('three steps follow the hero, and nothing is left of the old animation', () => {
+  for (const [code, file] of Object.entries(PAGES)) {
+    const html = read(file);
+    const { offer } = readJson(`src/i18n/${code === 'en' ? 'en' : 'pt-BR'}.json`);
+    assert.equal(html.split('class="offer__step"').length - 1, 3, file);
+    for (const step of offer.items) assert.ok(html.includes(esc(step.title)) && html.includes(esc(step.text)), step.title);
+    assert.ok(html.indexOf('class="plate offer"') < html.indexOf('id="why"'), file);
+    assert.doesNotMatch(html, /<canvas|signal/, file);
+  }
+  assert.doesNotMatch(read('assets/site.js'), /ForgeSignal|requestAnimationFrame/);
 });
 
 test('the vCAIO offer appears in reading order, in both languages', () => {

@@ -1,9 +1,7 @@
-// Forge Innovation landing page: menu, language preference, logo strips and the signal figure.
+// Forge Innovation landing page: menu, language preference, phone header and logo strips.
 // Loaded with `defer`; the page is complete without it.
 (function () {
   'use strict';
-
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function store(key, value) {
     try { localStorage.setItem(key, value); } catch (e) { /* storage can be disabled; the preference just won't persist */ }
@@ -74,14 +72,8 @@
     strips.forEach(function (el) { io.observe(el); });
   }
 
-  var signal = null;
-  var onMotionChange = function () { if (signal) signal.update(); };
   initMenu();
   initLanguage();
   initHeaderCta();
   initMarquees();
-  signal = window.ForgeSignal ? window.ForgeSignal(document.querySelector('[data-signal]'), {
-    paused: function () { return reducedMotion.matches; }
-  }) : null;
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', onMotionChange);
 }());

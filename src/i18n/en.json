@@ -33,10 +33,22 @@
     "note": "A virtual Chief AI Officer is a senior executive who works part-time with your leadership, the way a virtual CISO does for security.",
     "tableAlt": "A leadership table seen from above: CEO, CFO, COO, CHRO, CIO, CISO and CMO, with the vCAIO taking the seat that was empty."
   },
-  "signal": {
-    "problems": "Problems",
-    "intelligence": "Intelligence",
-    "opportunities": "Opportunities"
+  "offer": {
+    "label": "What you get",
+    "items": [
+      {
+        "title": "A seat at your table",
+        "text": "A vCAIO works with your leadership."
+      },
+      {
+        "title": "A council behind it",
+        "text": "AI, data, security, governance and research."
+      },
+      {
+        "title": "An AI-native company",
+        "text": "Knowledge, data, automation, accountability and people in order."
+      }
+    ]
   },
   "group": {
     "eyebrow": "The council",

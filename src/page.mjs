@@ -9,8 +9,6 @@ const FLAGS = {
   br: '<rect width="24" height="16" fill="#009C3B"/><path d="M12 2 22 8 12 14 2 8Z" fill="#FFDF00"/><circle cx="12" cy="8" r="3.4" fill="#002776"/>',
 };
 const WORDMARK = '<span class="wordmark"><b>Forge</b> Innovation</span>';
-// The figure's run on graphite: grey points, then the gold line.
-const SIGNAL_STOPS = [[0.45, [160, 168, 176], 0.6], [0.9, [247, 164, 39], 0.95]];
 export const SECTIONS = ['role', 'group', 'problems', 'method', 'how'];
 
 /** Escapes text for HTML element content and double-quoted attributes. */
@@ -175,10 +173,18 @@ function hero(ctx) {
 ${tablePlan(esc(h.tableAlt))}
 </div>
 </section>
-<figure class="signal plate" aria-hidden="true">
-<div class="signal__stage"><canvas data-signal data-signal-stops="${JSON.stringify(SIGNAL_STOPS)}"></canvas></div>
-<div class="wrap signal__labels"><span>${esc(ctx.t.signal.problems)}</span><span>${esc(ctx.t.signal.intelligence)}</span><span>${esc(ctx.t.signal.opportunities)}</span></div>
-</figure>`;
+${offer(ctx)}`;
+}
+
+/** The offer in three steps, right under the hero: neutral seats, then the gold one for where the work leads. */
+function offer(ctx) {
+  const o = ctx.t.offer;
+  const steps = o.items.map((s) => `<li class="offer__step"><span class="offer__seat" aria-hidden="true"></span><p class="offer__title">${esc(s.title)}</p><p class="offer__text">${esc(s.text)}</p></li>`).join('\n');
+  return `<div class="plate offer">
+<ol class="wrap offer__steps" aria-label="${esc(o.label)}">
+${steps}
+</ol>
+</div>`;
 }
 
 /** The market argument: a statement on the left, what it takes to compete on the right. */
