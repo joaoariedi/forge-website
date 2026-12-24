@@ -35,7 +35,7 @@ body{width:1200px;height:630px;background:#26292D;color:#FDFDFC;font-family:"Han
 h1{position:absolute;left:62px;top:256px;font-size:71px;line-height:1.06;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
 h1 span{display:block}
 .plan{position:absolute;right:36px;top:142px;width:430px;height:auto}
-.plan__table{fill:#8E969E;opacity:.42}.plan__seat{fill:#474C52}.plan__open{fill:none}
+.plan__table{fill:#5A6068}.plan__seat{fill:#7A828A}.plan__open{fill:none}
 .plan__label{font:600 15px "Hanken Grotesk";fill:#FDFDFC}
 .plan__forge .plan__seat,.plan__forge .plan__label{fill:#F7A427}
 </style></head><body>

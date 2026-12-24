@@ -44,6 +44,11 @@ export function minifyCss(css) {
     .replace(/:\s+/g, ':').replace(/;}/g, '}').trim();
 }
 
+/** Drops whole-line comments, indentation and blank lines. Code lines stay as written, so no string can be damaged. */
+export function stripJs(js) {
+  return js.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('//') && !/^\/\*.*\*\/$/.test(line)).join('\n') + '\n';
+}
+
 /** Relative prefix from a language folder back to the site root: "" for the root page, "../" for "pt". */
 export function rootFor(lang) {
   return lang.dir ? '../'.repeat(lang.dir.split('/').length) : '';
@@ -63,7 +68,7 @@ async function loadInputs() {
   for (const lang of config.languages) locales[lang.code] = await readJson(path.join(SRC, 'i18n', lang.file));
   checkParity(locales);
   const css = minifyCss(await readFile(path.join(SRC, 'styles.css'), 'utf8'));
-  const js = (await Promise.all(JS_PARTS.map((f) => readFile(path.join(SRC, f), 'utf8')))).join('\n');
+  const js = stripJs((await Promise.all(JS_PARTS.map((f) => readFile(path.join(SRC, f), 'utf8')))).join('\n'));
   return { config, locales, css, js };
 }
 

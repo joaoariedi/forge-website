@@ -47,9 +47,11 @@ p{text-wrap:pretty}
 @media (min-width:1024px){.section-head{margin-bottom:48px}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--gold);color:var(--ink);font:700 17px/1.2 var(--sans);text-align:center;transition:background-color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:6px 26px;background:var(--gold);color:var(--ink);font:700 17px/1.2 var(--sans);text-align:center;text-wrap:balance;transition:background-color .15s}
 .btn:hover{background:var(--paper);text-decoration:none}
 .btn--sm{min-height:44px;padding:0 18px;font-size:16px}
+.btn--line{min-height:48px;padding:4px 22px;border:2px solid var(--rule);background:transparent;color:var(--text);font-size:16px}
+.btn--line:hover{background:var(--block)}
 
 /* the mark */
 .mark__table{fill:var(--text)}
@@ -63,9 +65,9 @@ p{text-wrap:pretty}
 .brand .mark{width:24px;height:24px;flex:none}
 .wordmark{font-weight:400;font-size:16px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .wordmark b{font-weight:800}
-.header-actions{display:flex;align-items:center;gap:4px}
+.header-actions{display:flex;align-items:center;gap:4px;min-height:var(--header-h)}
 .lang{display:flex}
-.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:44px}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .lang svg{width:24px;height:16px;opacity:.55}
 .lang a:hover svg{opacity:.9}
 .lang a[aria-current] svg{opacity:1;outline:2px solid var(--gold);outline-offset:2px}
@@ -82,11 +84,17 @@ p{text-wrap:pretty}
 .js .site-header.is-open .site-nav{display:flex}
 /* Fold-style 280px screens: the mark alone keeps the header on one row. The link keeps its accessible name. */
 @media (max-width:299px){.wordmark{display:none}.brand{min-width:44px}}
+@media (min-width:300px) and (max-width:339px){.wordmark{font-size:14px}}
+/* Phones: once the hero's button has scrolled away, a compact one takes the flags' place. Opening the menu brings them back. */
+@media (max-width:639px){
+  .is-past-hero:not(.is-open) .lang{display:none}
+  .is-past-hero:not(.is-open) .header-cta{display:inline-flex}
+}
+@media (max-width:429px){.is-past-hero:not(.is-open) .wordmark{display:none}.is-past-hero .brand{min-width:44px}}
 @media (min-width:360px){.wordmark{font-size:18px}.brand{gap:10px}.brand .mark{width:28px;height:28px}.header-actions{gap:8px}}
 @media (min-width:640px){
   .header-bar{gap:0 12px}
   .wordmark{font-size:22px}.brand .mark{width:32px;height:32px}
-  .lang a{min-width:40px}
   .header-cta{display:inline-flex}
   .site-nav .nav-cta{display:none}
 }
@@ -105,16 +113,19 @@ p{text-wrap:pretty}
 .hero__title>span{display:block}
 .hero__sub{font-size:clamp(18px,1.7vw,20px);line-height:1.55;color:var(--muted);max-width:54ch}
 .hero__ctas{padding-top:6px}
-.plan{width:100%;max-width:440px;height:auto;margin-inline:auto}
-.plan__table{fill:#8E969E;opacity:.42}
-.plan__seat{fill:var(--block)}
-.plan__label{font:600 14px var(--sans);fill:var(--text)}
+.hero__note{font-size:16px;line-height:1.5;color:var(--muted);max-width:56ch}
+/* Small screens get a smaller drawing with larger lettering, so the labels stay readable. */
+.plan{width:100%;max-width:264px;height:auto;margin-inline:auto}
+.plan__table{fill:#5A6068}
+.plan__seat{fill:#7A828A}
+.plan__label{font:600 18px var(--sans);fill:var(--text)}
 .plan__open{fill:none;stroke:var(--rule);stroke-width:2;stroke-dasharray:6 5}
 .plan__forge .plan__seat,.plan__forge .plan__label{fill:var(--gold)}
 .plan__forge{animation:take-seat .9s cubic-bezier(.2,.8,.2,1) .4s both}
 @keyframes take-seat{from{transform:translateX(74px)}to{transform:none}}
 @media (min-width:640px){.hero{padding-block:64px 60px}.hero__copy{gap:24px}}
-@media (min-width:960px){.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:48px;padding-block:80px 72px}.hero__title{font-size:clamp(50px,5.7vw,68px)}.plan{margin-inline:auto 0}}
+@media (min-width:768px){.hero{grid-template-columns:minmax(0,1fr) 250px;align-items:center;gap:32px}.hero__title{font-size:44px}.plan{margin-inline:auto 0}}
+@media (min-width:960px){.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding-block:80px 72px}.hero__title{font-size:clamp(50px,5.7vw,68px)}.plan{max-width:440px}.plan__label{font-size:14px}}
 @media (min-width:1600px){.hero__title{font-size:76px}.plan{max-width:480px}}
 /* Phones held sideways: the header scrolls away and the hero tightens, so the first action stays in reach. */
 @media (max-height:480px) and (orientation:landscape){.site-header{position:static}.hero{padding-block:24px 28px}.hero__copy{gap:14px}.hero__title{font-size:clamp(28px,5.6vw,44px)}}
@@ -141,16 +152,17 @@ p{text-wrap:pretty}
 .duty p{color:var(--muted)}
 
 /* logo wall */
-.wall{display:flex;flex-direction:column;gap:16px}
+.wall{display:flex;flex-direction:column;gap:28px}
 .wall__row{display:grid;gap:10px}
 .wall__label{font-size:16px;line-height:1.4;font-weight:600;letter-spacing:0;color:var(--muted)}
-.wall__x{font-size:28px;line-height:1;font-weight:400;color:var(--muted)}
-.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee{container-type:inline-size;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .marquee__track{display:flex;width:max-content;animation:marquee var(--dur,56s) linear infinite}
 .marquee--rev .marquee__track{animation-direction:reverse}
-.marquee__set{display:flex}
+/* A set is always wider than the strip plus its widest logo (150px), so no logo shows twice at once. 100vw is for browsers without cqw. */
+.marquee__set{display:flex;justify-content:space-around;min-width:100vw;min-width:calc(100cqw + 160px)}
 .marquee__set li{flex:none;display:flex;align-items:center;height:80px;padding:0 24px}
 .marquee__set img{opacity:.82}
+.marquee__name{margin-left:12px;font-size:20px;line-height:1;font-weight:700;opacity:.82}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .marquee:hover .marquee__track,.marquee:focus-within .marquee__track,.marquee.is-offscreen .marquee__track{animation-play-state:paused}
 .wall__note{margin-top:28px}
@@ -199,6 +211,11 @@ p{text-wrap:pretty}
   .phase p{font-size:17px}
 }
 
+/* actions inside sections */
+.section-cta{margin-top:40px}
+.partner{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+.partner p{max-width:52ch}
+
 /* contact */
 .rule-top{border-top:1px solid var(--line)}
 .contact{display:grid;gap:40px;align-items:center}
@@ -241,6 +258,6 @@ p{text-wrap:pretty}
   .reveal,.phases-bar,.gap__seat,.plan__forge,.mark--large .mark__seat{animation:none}
   .marquee{-webkit-mask-image:none;mask-image:none}
   .marquee__track{animation:none;width:auto}
-  .marquee__set{flex-wrap:wrap}
+  .marquee__set{flex-wrap:wrap;justify-content:flex-start;min-width:0}
   .marquee__set[aria-hidden]{display:none}
 }

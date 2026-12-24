@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { checkParity, flattenKeys, minifyCss, rootFor } from '../build.mjs';
+import { checkParity, flattenKeys, minifyCss, rootFor, stripJs } from '../build.mjs';
 import { seatMark } from '../src/brand.mjs';
 import { esc } from '../src/page.mjs';
 
@@ -116,13 +116,30 @@ test('the preview images are 1200x630 PNGs under 300 KB', () => {
   }
 });
 
-test('structured data describes the organization, the site and each page', () => {
+const graphOf = (file) => JSON.parse(read(file).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+
+test('structured data describes the organization, the site, each page and the offer', () => {
   for (const [code, file] of Object.entries(PAGES)) {
-    const json = read(file).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1];
-    const graph = JSON.parse(json)['@graph'];
-    assert.deepEqual(graph.map((n) => n['@type']), ['Organization', 'WebSite', 'WebPage']);
-    assert.equal(graph[2].inLanguage, code);
-    assert.equal(graph[2].isPartOf['@id'], graph[1]['@id']);
+    const graph = graphOf(file);
+    assert.deepEqual(graph.map((n) => n['@type']), ['Organization', 'WebSite', 'WebPage', 'Service']);
+    const [organization, site, page, service] = graph;
+    assert.equal(page.inLanguage, code);
+    assert.equal(page.isPartOf['@id'], site['@id']);
+    assert.equal(page.mainEntity['@id'], service['@id']);
+    assert.equal(service.provider['@id'], organization['@id']);
+    assert.ok(read(file).includes(`<p class="hero__note">${esc(service.description)}</p>`), `${file}: the service description must be visible text`);
+  }
+});
+
+test('the organization is described identically on every page', () => {
+  assert.deepEqual(graphOf(PAGES.en)[0], graphOf(PAGES['pt-BR'])[0]);
+});
+
+test('titles and descriptions fit a search result', () => {
+  for (const name of ['en', 'pt-BR']) {
+    const { meta } = readJson(`src/i18n/${name}.json`);
+    assert.ok(meta.title.length <= 60, `${name} title: ${meta.title.length}`);
+    assert.ok(meta.description.length <= 155, `${name} description: ${meta.description.length}`);
   }
 });
 
@@ -165,12 +182,39 @@ test('the logo carousel has no frame around the logos', () => {
   for (const selector of ['.marquee', '.marquee__set li']) assert.ok(!rule(selector).includes('border'), selector);
 });
 
-test('carousel logos load up front, so none slides into view blank', () => {
+test('carousel logos wait for the visitor, then load before they slide into view', () => {
   for (const page of Object.values(PAGES)) {
     const logos = read(page).match(/<img [^>]*assets\/logos\/[^>]*>/g) ?? [];
-    assert.ok(logos.length > 0, `${page}: no carousel logos found`);
-    for (const img of logos) assert.ok(!img.includes('loading="lazy"'), `${page}: ${img}`);
+    assert.equal(logos.length, 22, `${page}: eleven logos, each with one hidden copy`);
+    for (const img of logos) assert.ok(img.includes('loading="lazy"'), `${page}: ${img}`);
   }
+  // Without this switch a lazy logo inside the moving strip shows blank as it enters.
+  assert.match(read('assets/site.js'), /img\.loading = 'eager'/);
+});
+
+test('the ITA emblem is named in visible text', () => {
+  for (const page of Object.values(PAGES)) assert.match(read(page), /alt="ITA"[^>]*><span class="marquee__name" aria-hidden="true">ITA<\/span>/);
+});
+
+test('partner leads arrive with their own message', () => {
+  for (const [code, file] of Object.entries(PAGES)) {
+    const { network, contact } = readJson(`src/i18n/${code === 'en' ? 'en' : 'pt-BR'}.json`);
+    const html = read(file);
+    assert.notEqual(network.partner.whatsappText, contact.whatsappText);
+    assert.equal(html.split(esc(encodeURIComponent(network.partner.whatsappText))).length - 1, 1, file);
+  }
+});
+
+test('Portuguese copy never offers a bare "conselho" where it could mean the board', () => {
+  const { nav, hero, group, contact, meta } = readJson('src/i18n/pt-BR.json');
+  const headline = [hero.line1, hero.line2, hero.line3].join(' ');
+  for (const text of [headline, nav.cta, nav.group, hero.ctaPrimary, contact.cta, group.eyebrow, group.title, meta.description, meta.ogImageAlt]) {
+    assert.doesNotMatch(text, /conselho(?! de especialistas)/i, text);
+  }
+});
+
+test('stripJs drops comments and indentation but keeps code lines whole', () => {
+  assert.equal(stripJs("// note\n  var a = 'https://x.y'; // kept\n\n  /** doc */\n  b();\n"), "var a = 'https://x.y'; // kept\nb();\n");
 });
 
 // ---- the signal figure's colours (signal.js runs in a sandbox with fake canvas and window) ----
@@ -248,7 +292,7 @@ test('every gap is paired with what replaces it', () => {
 test('the workflow keeps its five phases, from mapping to measurement', () => {
   const titles = (name) => readJson(`src/i18n/${name}.json`).how.items.map((p) => p.title);
   assert.deepEqual(titles('en'), ['Mapping', 'Assessment', 'Design and budget', 'Delivery', 'Measurement']);
-  assert.deepEqual(titles('pt-BR'), ['Mapeamento', 'Assessment', 'Desenho e orçamento', 'Entrega', 'Medição']);
+  assert.deepEqual(titles('pt-BR'), ['Mapeamento', 'Diagnóstico', 'Desenho e orçamento', 'Entrega', 'Medição']);
 });
 
 test('seatMark adds an optional modifier class', () => {
